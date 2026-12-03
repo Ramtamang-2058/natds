@@ -29,6 +29,13 @@ const SLIDES = [
     caption: "Every participant leaves with a certificate and a 30-day plan.",
   },
   {
+    src: "/images/field-notes/ai-prompts-for-managers/natds-character-manager.jpg",
+    kicker: "For managers",
+    caption: "Six prompts worth saving — and the review habit that keeps you accountable.",
+    href: "/field-notes/ai-prompts-for-managers-nepal.html",
+    linkLabel: "Read the six prompts",
+  },
+  {
     src: "/images/events/ime-group/group-image.png",
     kicker: "Beyond the room",
     caption: "We also build software and mobile apps, and stay on for project support.",
@@ -152,7 +159,7 @@ export function MomentReel() {
         </h3>
         <div className="mt-8 max-w-xl space-y-5 text-[1.05rem] leading-[1.8] text-ink-2">
           <p>
-            Press play for six quiet frames. No music, no stock footage — just people asking better questions about their own work.
+            Press play for seven quiet frames. No music, no stock footage — just people asking better questions about their own work.
           </p>
           <p>
             When the conversation turns into a tool, we stay: software, mobile apps and project support, built with our SAFAL AI team.

@@ -152,7 +152,7 @@ export const NAV_LINKS: NavLink[] = [
    Hero
 ───────────────────────────────────────────── */
 export const HERO_MEDIA: HeroMedia = {
-  poster: "/images/events/prakriti-resource-center/trainer-back-right.jpeg",
+  poster: "/images/field-notes/ai-prompts-for-managers/junior-mobile-view.jpg",
   video: "/videos/hero.mp4",
   videoActive: false,
 };

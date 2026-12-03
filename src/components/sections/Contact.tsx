@@ -56,6 +56,20 @@ export function Contact() {
               <dd className="mt-1 text-[1rem] text-snow">{BRAND.location}</dd>
             </div>
           </dl>
+
+          <figure className="mt-10 max-w-md">
+            <img
+              src="/images/field-notes/ai-prompts-for-managers/campaign-still.jpg"
+              alt="The NATDS contact person"
+              width={1376}
+              height={768}
+              loading="lazy"
+              className="aspect-[16/10] w-full rounded-[4px] object-cover"
+            />
+            <figcaption className="mt-3 text-[0.85rem] leading-[1.6] text-glacier">
+              A person on our team replies, usually within the hour during Kathmandu working hours.
+            </figcaption>
+          </figure>
         </div>
 
         <form onSubmit={handleSubmit} className="rounded-[4px] border border-line-dark p-6 sm:p-9 lg:col-span-6">

@@ -2,7 +2,7 @@ import {SERVICES} from "@/data";
 
 export function Services() {
   return (
-    <section id="services" className="bg-snow py-20 lg:py-28">
+    <section id="services" className="bg-snow py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12">
           <h2 className="display-md text-[2.2rem] text-ink sm:text-[3rem] lg:col-span-6 lg:text-[3.6rem]">
@@ -14,11 +14,11 @@ export function Services() {
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 border-t-2 border-ink md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 border-t-2 border-ink md:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((s, i) => (
             <article
               key={s.id}
-              className={`flex flex-col border-line py-8 md:px-6 ${
+              className={`flex flex-col border-line py-6 md:px-6 ${
                 i > 0 ? "border-t md:border-t-0" : ""
               } ${i % 2 === 1 ? "md:border-l" : ""} ${i >= 2 ? "md:border-t lg:border-t-0" : ""} ${
                 i === 0 ? "md:pl-0" : ""

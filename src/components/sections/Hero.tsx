@@ -82,12 +82,12 @@ export function Hero({onPickSector}: HeroProps) {
           ) : (
             <MediaSlot
               src={HERO_MEDIA.poster}
-              alt="NATDS trainer leading an AI session with a partner organisation's team"
+              alt="A team member using NATDS AI prompts on a phone"
               className="aspect-[4/5] w-full rounded-[4px] lg:aspect-auto lg:h-full lg:max-h-[40rem]"
             />
           )}
           <figcaption className="label mt-3">
-            On-site training, Prakriti Resource Center
+            AI that fits into your Tuesday, not your TED Talk
           </figcaption>
         </figure>
       </div>
