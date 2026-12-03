@@ -436,6 +436,15 @@ export const FIELD_NOTES: FieldNote[] = [
     keywords: ["ai for managers", "manager ai", "ai for managers nepal", "ai training kathmandu"],
   },
   {
+    id: "note-manager-prompts",
+    slug: "ai-prompts-for-managers-nepal",
+    title: "AI prompts every manager should save",
+    date: "Dec 2026",
+    excerpt:
+      "Six copy-ready prompts for reports, meetings, updates and decisions — plus the review habit that keeps the manager accountable.",
+    keywords: ["ai prompts for managers", "manager ai nepal", "ai literacy training kathmandu", "ai for managers nepal"],
+  },
+  {
     id: "note-business-kathmandu",
     slug: "ai-tools-for-business-kathmandu",
     title: "AI tools for business in Kathmandu: honest picks",
