@@ -68,7 +68,13 @@ export interface EventItem {
   sector: string;
   location: string;
   note: string;
+  /** Optional label shown on the gallery album, e.g. "December 2026". */
+  date?: string;
   imagePaths: string[];
+  /** Optional clips rendered under the album photos. */
+  videoPaths?: string[];
+  /** Participant names shown on the album — names only, never emails. */
+  participants?: string[];
 }
 
 export interface ApproachPoint {

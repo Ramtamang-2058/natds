@@ -35,3 +35,6 @@ verify/*.key
 
 # Email drafts — contain trainee addresses, check locally before sending
 outbox/
+
+# Local staging for raw event media (photos/videos of feedback — never commit)
+nist_higher_education_faculty_ai_for_researcher_training_december/

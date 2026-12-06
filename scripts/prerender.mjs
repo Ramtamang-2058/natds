@@ -7,7 +7,7 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({'&': '&a
 const json = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 
 try {
-  const {BRAND, TRAINING_PAGES, renderHome, renderTraining} = await server.ssrLoadModule('/src/entry-static.tsx');
+  const {BRAND, TRAINING_PAGES, renderHome, renderTraining, renderGallery} = await server.ssrLoadModule('/src/entry-static.tsx');
   const shell = await readFile('dist/index.html', 'utf8');
   const placeholder = '<div id="root"></div>';
   if (!shell.includes(placeholder)) throw new Error('Missing homepage prerender placeholder');
@@ -59,10 +59,43 @@ try {
     await writeFile(`${directory}/index.html`, `<!doctype html><html lang="en"><head>${head}</head><body>${renderTraining(page.slug)}</body></html>`);
   }
 
+  const galleryUrl = `${BRAND.url}/gallery/`;
+  const galleryTitle = 'Training gallery | NATDS';
+  const galleryDescription = 'Photos and clips from NATDS AI training engagements across Nepal — IME Group, Prakriti Resource Center and NIST higher-education faculty. Organisations by name; participant emails are never published.';
+  const galleryStructured = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {'@type': 'CollectionPage', '@id': galleryUrl, url: galleryUrl, name: galleryTitle, description: galleryDescription, inLanguage: 'en',
+        isPartOf: {'@id': `${BRAND.url}/#website`}},
+      {'@type': 'BreadcrumbList', itemListElement: [
+        {'@type': 'ListItem', position: 1, name: BRAND.name, item: `${BRAND.url}/`},
+        {'@type': 'ListItem', position: 2, name: galleryTitle, item: galleryUrl},
+      ]},
+    ],
+  };
+  const galleryHead = `${sharedHead}
+      <title>${escape(galleryTitle)}</title>
+      <meta name="description" content="${escape(galleryDescription)}" />
+      <meta name="robots" content="index, follow, max-image-preview:large" />
+      <link rel="canonical" href="${galleryUrl}" />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="NATDS" />
+      <meta property="og:title" content="${escape(galleryTitle)}" />
+      <meta property="og:description" content="${escape(galleryDescription)}" />
+      <meta property="og:url" content="${galleryUrl}" />
+      <meta property="og:image" content="${BRAND.url}/images/og-image.png" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content="${escape(galleryTitle)}" />
+      <meta name="twitter:description" content="${escape(galleryDescription)}" />
+      <meta name="twitter:image" content="${BRAND.url}/images/og-image.png" />
+      <script type="application/ld+json">${json(galleryStructured)}</script>`;
+  await mkdir('dist/gallery', {recursive: true});
+  await writeFile('dist/gallery/index.html', `<!doctype html><html lang="en"><head>${galleryHead}</head><body>${renderGallery()}</body></html>`);
+
   const sitemap = await readFile('public/sitemap.xml', 'utf8');
   const entries = TRAINING_PAGES.map((page) => `  <url><loc>${BRAND.url}/training/${page.slug}/</loc></url>`).join('\n');
   await writeFile('dist/sitemap.xml', sitemap.replace('</urlset>', `${entries}\n</urlset>`));
-  console.log(`Prerendered homepage and ${TRAINING_PAGES.length} training pages.`);
+  console.log(`Prerendered homepage, ${TRAINING_PAGES.length} training pages and the gallery.`);
 } finally {
   await server.close();
 }

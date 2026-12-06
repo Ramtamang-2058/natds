@@ -32,6 +32,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://natds.safalai.com.np/gallery/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://natds.safalai.com.np/verify/</loc>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>

@@ -9,6 +9,8 @@ Drop event photos into these folders. Then update the matching `imagePaths` in
   - referenced as `/images/events/prakriti-resource-center/<name>`
 - `ime-group/` → Event: **IME Group**
   - referenced as `/images/events/ime-group/<name>`
+- `nist-higher-education/` → Event: **NIST Higher Education Faculty** (album on `/gallery/`)
+  - referenced as `/images/events/nist-higher-education/<name>`
 
 Missing/extra files are fine — the gallery shows exactly the paths in `imagePaths`,
 and any 404 renders a tasteful placeholder automatically.

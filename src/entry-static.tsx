@@ -1,6 +1,7 @@
 import {renderToString, renderToStaticMarkup} from "react-dom/server";
 import {App} from "./App";
 import {TrainingPage} from "./pages/TrainingPage";
+import {GalleryPage} from "./pages/GalleryPage";
 import {BRAND, TRAINING_PAGES} from "./data";
 
 export {BRAND, TRAINING_PAGES};
@@ -10,3 +11,4 @@ export const renderTraining = (slug: string) => {
   if (!page) throw new Error(`Unknown training page: ${slug}`);
   return renderToStaticMarkup(<TrainingPage page={page} />);
 };
+export const renderGallery = () => renderToStaticMarkup(<GalleryPage />);

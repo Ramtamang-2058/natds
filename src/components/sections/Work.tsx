@@ -65,6 +65,12 @@ export function Work() {
           })}
         </div>
 
+        <div className="mt-14">
+          <a className="link text-ink" href="/gallery/">
+            View the full training gallery
+          </a>
+        </div>
+
         <div className="mt-28 border-t border-line pt-12 lg:mt-36">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
