@@ -1,5 +1,7 @@
 import {useState} from "react";
+import {Approach} from "@/components/sections/Approach";
 import {Contact} from "@/components/sections/Contact";
+import {FAQ} from "@/components/sections/FAQ";
 import {FieldNotes} from "@/components/sections/FieldNotes";
 import {Hero} from "@/components/sections/Hero";
 import {Programs} from "@/components/sections/Programs";
@@ -28,6 +30,8 @@ export function HomePage(props: HomePageProps) {
       <Services />
       <Programs />
       <Work />
+      <Approach />
+      <FAQ />
       <FieldNotes />
       <Contact />
     </>

@@ -37,6 +37,15 @@ export function Services() {
             </article>
           ))}
         </div>
+
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-line pt-6 text-[0.95rem]">
+          <a href="/services/software-and-app-development.html" className="link inline-flex min-h-[44px] items-center text-ink">
+            Software &amp; mobile app development
+          </a>
+          <a href="#contact" className="link inline-flex min-h-[44px] items-center text-ink-2">
+            Scope a pilot or workshop
+          </a>
+        </div>
       </div>
     </section>
   );

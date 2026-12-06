@@ -20,7 +20,7 @@ export function WhatsAppDock(props: WhatsAppDockProps) {
             animate={{opacity: 1, y: 0}}
             exit={{opacity: 0, y: 6}}
             onClick={scrollTop}
-            className="flex h-10 w-10 items-center justify-center rounded-[3px] border border-line bg-surface text-ink transition-colors hover:bg-mist"
+            className="flex h-11 w-11 items-center justify-center rounded-[3px] border border-line bg-surface text-ink transition-colors hover:bg-mist"
             aria-label="Back to top"
           >
             <ArrowUp className="h-4 w-4" />

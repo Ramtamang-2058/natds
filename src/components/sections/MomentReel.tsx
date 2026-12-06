@@ -36,7 +36,7 @@ const SLIDES = [
     linkLabel: "Read the six prompts",
   },
   {
-    src: "/images/events/ime-group/group-image.png",
+    src: "/images/events/ime-group/group-image.jpg",
     kicker: "Beyond the room",
     caption: "We also build software and mobile apps, and stay on for project support.",
     href: "/services/software-and-app-development.html",
@@ -107,7 +107,7 @@ export function MomentReel() {
                 }}
                 disabled={Boolean(reduceMotion)}
                 aria-label={playing ? "Pause moments reel" : "Play moments reel"}
-                className="flex h-8 w-8 items-center justify-center border border-glacier/50 text-snow transition-colors hover:border-snow disabled:hidden"
+                className="flex h-11 w-11 shrink-0 items-center justify-center border border-glacier/50 text-snow transition-colors hover:border-snow disabled:hidden"
               >
                 {playing ? (
                   <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden="true">

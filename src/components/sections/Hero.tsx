@@ -1,4 +1,5 @@
-import {ArrowDownRight} from "lucide-react";
+import {ArrowDownRight, Play, ShieldCheck, X} from "lucide-react";
+import {useEffect, useRef, useState} from "react";
 import {MediaSlot} from "@/components/media/MediaSlot";
 import {CLIENTS, HERO_MEDIA, SECTORS, WHATSAPP_LINKS} from "@/data";
 
@@ -30,6 +31,36 @@ function Contours() {
 }
 
 export function Hero({onPickSector}: HeroProps) {
+  const [videoOpen, setVideoOpen] = useState(false);
+  const watchBtnRef = useRef<HTMLButtonElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  const openVideo = () => {
+    setVideoOpen(true);
+  };
+
+  const closeVideo = () => {
+    setVideoOpen(false);
+    requestAnimationFrame(() => {
+      watchBtnRef.current?.focus();
+    });
+  };
+
+  useEffect(() => {
+    if (!videoOpen) return;
+    closeBtnRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setVideoOpen(false);
+        requestAnimationFrame(() => {
+          watchBtnRef.current?.focus();
+        });
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [videoOpen]);
+
   return (
     <section id="top" className="relative overflow-hidden bg-snow pt-[4.25rem]">
       <Contours />
@@ -57,12 +88,29 @@ export function Hero({onPickSector}: HeroProps) {
                 href={WHATSAPP_LINKS.general}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary"
+                className="btn btn-primary min-h-[44px]"
               >
                 Message us on WhatsApp
               </a>
-              <button type="button" onClick={() => onPickSector(SECTORS[0].id)} className="btn btn-outline">
+              <button
+                type="button"
+                onClick={() => onPickSector(SECTORS[0].id)}
+                className="btn btn-outline min-h-[44px]"
+              >
                 See what we do for your sector
+              </button>
+              <button
+                ref={watchBtnRef}
+                type="button"
+                onClick={openVideo}
+                aria-expanded={videoOpen}
+                aria-controls="hero-overview-player"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[3px] px-3 py-2 text-[0.95rem] font-semibold text-ink transition-colors hover:text-crimson"
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border border-ink/30">
+                  <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                </span>
+                Watch 12s overview
               </button>
             </div>
           </div>
@@ -72,17 +120,43 @@ export function Hero({onPickSector}: HeroProps) {
           className="wipe relative lg:col-span-5"
           style={{"--d": "0.2s"} as React.CSSProperties}
         >
-          {HERO_MEDIA.videoActive ? (
-            <MediaSlot
-              src={HERO_MEDIA.video}
-              poster={HERO_MEDIA.poster}
-              placeholderLabel="/videos/hero.mp4"
-              className="aspect-[4/5] w-full rounded-[4px] lg:aspect-auto lg:h-full"
-            />
+          {videoOpen ? (
+            <div
+              id="hero-overview-player"
+              role="region"
+              aria-label="Executive AI brief video"
+              className="rounded-[4px] border border-line-dark bg-night p-3 text-snow"
+            >
+              <div className="mb-2.5 flex items-center justify-between gap-3">
+                <span className="label !text-glacier">12-second overview</span>
+                <button
+                  ref={closeBtnRef}
+                  type="button"
+                  onClick={closeVideo}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[3px] border border-line-dark px-3 py-1.5 text-[0.85rem] font-semibold text-snow transition-colors hover:border-glacier hover:text-glacier"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                  Close video
+                </button>
+              </div>
+              <video
+                src={HERO_MEDIA.video}
+                poster={HERO_MEDIA.videoPoster}
+                controls
+                playsInline
+                preload="metadata"
+                className="aspect-video w-full rounded-[3px] bg-night object-cover"
+                aria-label="NATDS executive AI brief overview"
+              />
+            </div>
           ) : (
             <MediaSlot
               src={HERO_MEDIA.poster}
               alt="A team member using NATDS AI prompts on a phone"
+              priority
+              aspect="portrait"
+              width={1080}
+              height={1350}
               className="aspect-[4/5] w-full rounded-[4px] lg:aspect-auto lg:h-full lg:max-h-[40rem]"
             />
           )}
@@ -101,7 +175,7 @@ export function Hero({onPickSector}: HeroProps) {
                 key={s.id}
                 type="button"
                 onClick={() => onPickSector(s.id)}
-                className={`group flex items-center justify-between gap-3 border-line py-4 text-left lg:px-5 lg:py-6 ${
+                className={`group flex min-h-[48px] items-center justify-between gap-3 border-line py-4 text-left lg:px-5 lg:py-6 ${
                   i > 0 ? "border-t lg:border-l lg:border-t-0" : "lg:pl-0"
                 }`}
               >
@@ -113,17 +187,26 @@ export function Hero({onPickSector}: HeroProps) {
         </div>
       </div>
 
-      {/* Worked with */}
+      {/* Worked with — verified engagements & certificate lookup */}
       <div className="bg-ink text-snow">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 sm:px-6 md:flex-row md:items-center md:gap-10 lg:px-8">
-          <p className="label shrink-0 !text-glacier">Teams we&apos;ve trained and built for</p>
-          <ul className="flex flex-wrap gap-x-8 gap-y-2">
-            {CLIENTS.map((c) => (
-              <li key={c} className="display-sm text-[1rem] text-snow sm:text-[1.1rem]">
-                {c}
-              </li>
-            ))}
-          </ul>
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-8">
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-8">
+            <p className="label shrink-0 !text-glacier">Teams we&apos;ve trained and built for</p>
+            <ul className="flex flex-wrap gap-x-7 gap-y-2">
+              {CLIENTS.map((c) => (
+                <li key={c} className="display-sm text-[1rem] text-snow sm:text-[1.08rem]">
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <a
+            href="/verify/"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start text-[0.9rem] font-semibold text-glacier underline underline-offset-4 transition-colors hover:text-snow lg:self-auto"
+          >
+            <ShieldCheck className="h-4 w-4 shrink-0 text-crimson" aria-hidden="true" />
+            Certificates verifiable online
+          </a>
         </div>
       </div>
     </section>

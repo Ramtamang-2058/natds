@@ -28,7 +28,7 @@ function Certificates({event}: {event: EventItem}) {
 
       {rest.length > 0 && (
         <details className="group mt-3">
-          <summary className="label inline-flex cursor-pointer list-none items-center gap-2 text-ink-2 marker:content-none">
+          <summary className="label inline-flex min-h-[44px] cursor-pointer list-none items-center gap-2 text-ink-2 marker:content-none">
             <span className="flex h-6 w-6 items-center justify-center rounded-full border border-line text-ink-2 transition-[color,border-color,transform] duration-300 group-open:rotate-90 group-open:border-ink group-open:text-ink">
               +
             </span>
@@ -49,21 +49,38 @@ function Feedback({event}: {event: EventItem}) {
   return (
     <div className="mt-12">
       <p className="label text-ink-3">In their words</p>
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {event.feedback.map((item) => (
-          <figure key={item.src}>
-            <video
-              className="photo-filter aspect-video w-full rounded-[4px] bg-night object-cover"
-              src={item.src}
-              poster={item.poster}
-              controls
-              preload="none"
-              playsInline
-              aria-label={`Feedback from ${item.name}`}
-            />
-            <figcaption className="mt-2 text-[0.9rem] text-ink-2">{item.name}</figcaption>
-          </figure>
-        ))}
+      <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {event.feedback.map((item) => {
+          const isLandscape = item.aspect === "landscape";
+          return (
+            <figure key={item.src} className="flex flex-col rounded-[4px] border border-line bg-surface p-4">
+              <div className="flex items-center justify-center rounded-[3px] bg-night">
+                <video
+                  className={
+                    isLandscape
+                      ? "photo-filter aspect-video w-full rounded-[3px] bg-night object-cover"
+                      : "photo-filter aspect-[9/16] w-full max-w-[15rem] rounded-[3px] bg-night object-cover object-top"
+                  }
+                  src={item.src}
+                  poster={item.poster}
+                  controls
+                  preload="none"
+                  playsInline
+                  aria-label={`Feedback from ${item.name}`}
+                />
+              </div>
+              <figcaption className="mt-3">
+                <p className="label text-crimson">
+                  {[item.role, item.duration].filter(Boolean).join(" · ") || event.sector}
+                </p>
+                <p className="display-sm mt-1 text-[1.05rem] text-ink">{item.name}</p>
+                {item.summary && (
+                  <p className="mt-1.5 text-[0.9rem] leading-[1.55] text-ink-2">{item.summary}</p>
+                )}
+              </figcaption>
+            </figure>
+          );
+        })}
       </div>
     </div>
   );
@@ -98,7 +115,7 @@ function Album({event, index}: {event: EventItem; index: number}) {
 
           {event.participants && event.participants.length > 0 && (
             <details className="mt-6 border-t border-line pt-4">
-              <summary className="label cursor-pointer list-none text-ink-2 marker:content-none">
+              <summary className="label inline-flex min-h-[44px] cursor-pointer list-none items-center text-ink-2 marker:content-none">
                 Participants · {event.participants.length}
               </summary>
               <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-1.5 text-[0.92rem] leading-snug text-ink-2 sm:grid-cols-2">
@@ -147,6 +164,7 @@ function Album({event, index}: {event: EventItem; index: number}) {
                   src={src}
                   controls
                   preload="none"
+                  playsInline
                   aria-label={`${event.title}, clip ${i + 1}`}
                 />
               ))}
@@ -166,8 +184,12 @@ export function GalleryPage() {
     <div className="min-h-screen bg-snow text-ink">
       <header className="border-b border-line">
         <nav aria-label="Main" className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6 lg:px-8">
-          <a href="/" className="display-sm text-xl">{BRAND.name}</a>
-          <a href="/#work" className="link">Recent work</a>
+          <a href="/" className="display-sm inline-flex min-h-[44px] items-center text-xl">{BRAND.name}</a>
+          <div className="flex flex-wrap items-center gap-6">
+            <a href="/#work" className="link inline-flex min-h-[44px] items-center">Recent work</a>
+            <a href="/field-notes/" className="link inline-flex min-h-[44px] items-center">Field notes</a>
+            <a href="/verify/" className="link inline-flex min-h-[44px] items-center">Verify</a>
+          </div>
         </nav>
       </header>
 
@@ -184,7 +206,7 @@ export function GalleryPage() {
             <a
               key={event.id}
               href={`#${event.id}`}
-              className="rounded-[3px] border border-line px-3 py-1.5 text-[0.85rem] text-ink-2 transition-colors hover:border-ink hover:text-ink"
+              className="inline-flex min-h-[44px] items-center rounded-[3px] border border-line px-4 py-2 text-[0.88rem] text-ink-2 transition-colors hover:border-ink hover:text-ink"
             >
               {event.title}
             </a>
@@ -200,7 +222,12 @@ export function GalleryPage() {
           <p className="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-ink-2">
             Tell us the workflow, the team and the deadline. We shape the sessions around your own work.
           </p>
-          <a className="btn btn-primary mt-7" href={waLink("Hello NATDS! I'd like to discuss training for my organisation.")}>
+          <a
+            className="btn btn-primary mt-7 min-h-[44px]"
+            href={waLink("Hello NATDS! I'd like to discuss training for my organisation.")}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Discuss training on WhatsApp
           </a>
         </div>
@@ -209,7 +236,12 @@ export function GalleryPage() {
       <footer className="border-t border-line px-4 py-8 text-center text-ink-2">
         <a href="/">{BRAND.fullName}</a>
         <p className="mt-2">{BRAND.location}</p>
-        <a className="link mt-2 inline-block" href={waLink("Hello NATDS! I'd like to discuss training for my organisation.")}>
+        <a
+          className="link mt-2 inline-flex min-h-[44px] items-center"
+          href={waLink("Hello NATDS! I'd like to discuss training for my organisation.")}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {BRAND.whatsappDisplay}
         </a>
       </footer>

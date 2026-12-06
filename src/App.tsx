@@ -14,13 +14,17 @@ export function App() {
         className="min-h-screen flex flex-col font-sans bg-snow text-ink overflow-x-hidden"
         id="natds-main"
       >
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+
         <Navbar
           scrolled={nav.scrolled}
           activeSection={nav.activeSection}
           handleNavClick={nav.handleNavClick}
         />
 
-        <main className="flex-1 flex flex-col">
+        <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col outline-none">
           <HomePage handleNavClick={nav.handleNavClick} />
         </main>
 

@@ -1,6 +1,9 @@
 import type {
   ApproachPoint,
+  CampaignVideo,
   EventItem,
+  FAQItem,
+  FeedbackItem,
   FieldNote,
   HeroMedia,
   NavLink,
@@ -12,13 +15,17 @@ import type {
 
 export type {
   ApproachPoint,
+  CampaignVideo,
   EventItem,
+  FAQItem,
+  FeedbackItem,
   FieldNote,
   HeroMedia,
   NavLink,
   Sector,
   Service,
   TrainingProgram,
+  TrainingPage,
 };
 
 /* ─────────────────────────────────────────────
@@ -154,7 +161,8 @@ export const NAV_LINKS: NavLink[] = [
 ───────────────────────────────────────────── */
 export const HERO_MEDIA: HeroMedia = {
   poster: "/images/field-notes/ai-prompts-for-managers/junior-mobile-view.jpg",
-  video: "/videos/hero.mp4",
+  video: "/videos/campaign/executive-ai-brief.mp4",
+  videoPoster: "/videos/campaign/executive-ai-brief-poster.jpg",
   videoActive: false,
 };
 
@@ -162,8 +170,8 @@ export const HERO_MEDIA: HeroMedia = {
 export const CLIENTS: string[] = [
   "IME Group",
   "Prakriti Resource Center",
+  "NIST Higher Education",
   "Hydropower suppliers",
-  "Researchers & universities",
 ];
 
 /* ─────────────────────────────────────────────
@@ -230,6 +238,7 @@ export const SECTORS: Sector[] = [
       { title: "Analysis pipelines", detail: "Quantitative and qualitative analysis with results you can explain to a committee." },
       { title: "Writing with citations", detail: "AI-aware academic writing that survives peer review and plagiarism checks." },
     ],
+    proof: "Delivered AI for Researchers for NIST higher-education faculty, with certification.",
     engagement: "Researcher Program, 2-week intensive",
     waText: "Hi NATDS! I'm interested in the Researcher Program. Please share the details.",
   },
@@ -290,6 +299,9 @@ export const TRAINING_PROGRAMS: TrainingProgram[] = [
     description: "Decision intelligence and workload automation for people who lead teams. No hype, no vendor lock-in.",
     target: "Managers, team leads and operations staff",
     duration: "8 sessions, 2 hours each",
+    format: "Kathmandu, on-site or live online",
+    detailSlug: "/training/ai-for-managers-nepal/",
+    intakeNote: "Dedicated AI for Managers intake via +977 974-7887484. Share your role to discuss upcoming cohorts or team sessions.",
     featured: true,
     syllabus: [
       "Map a real week into do, delegate, automate, eliminate",
@@ -309,6 +321,9 @@ export const TRAINING_PROGRAMS: TrainingProgram[] = [
     description: "AI methods for people who do real research: literature, synthesis, analysis and citation-aware writing.",
     target: "Academics, thesis writers and research teams",
     duration: "2-week intensive",
+    format: "Kathmandu, on-site or live online",
+    detailSlug: "/training/ai-for-researchers-nepal/",
+    intakeNote: "Available for university faculty cohorts, research teams and thesis writers.",
     featured: true,
     syllabus: [
       "Literature search with Google Scholar, Semantic Scholar and Elicit",
@@ -324,28 +339,35 @@ export const TRAINING_PROGRAMS: TrainingProgram[] = [
   {
     id: "prog-professionals",
     title: "AI for Professionals",
-    description: "Practical AI for daily output: admin, content, analysis and low-code tools.",
+    description: "Practical AI for daily output across admin, content, spreadsheet analysis and lightweight internal automations.",
     target: "Engineers, marketers, analysts and admin staff",
     duration: "1-week academy",
+    format: "Kathmandu, on-site or live online",
+    detailSlug: "/training/corporate-ai-training-nepal/",
+    intakeNote: "Available as a cohort academy or tailored in-house team workshop.",
     syllabus: [
-      "Automating daily admin work",
-      "AI-driven content and research workflows",
-      "Conversational data analysis",
-      "Low-code and no-code builds",
+      "Automating recurring admin, email and reporting tasks",
+      "Structured drafting and research workflows in English and Nepali",
+      "Conversational data cleanup and spreadsheet analysis with verification",
+      "Building simple no-code and low-code internal automations",
+      "Safe document handling, human review and a practical prompt library",
     ],
     waText: "Hi NATDS! I'm interested in the AI for Professionals program. Please share the syllabus.",
   },
   {
     id: "prog-students",
     title: "AI for Students",
-    description: "AI literacy and hands-on building for the next generation.",
+    description: "AI literacy, source verification and hands-on prototyping for the next generation of builders and learners.",
     target: "High-school, bachelor's and lifelong learners",
     duration: "4-week bootcamp",
+    format: "Kathmandu or live online",
+    intakeNote: "Designed for high-school, bachelor's and early-career learners building real projects.",
     syllabus: [
-      "Prompting fundamentals",
-      "Building small AI prototypes",
-      "AI for study and projects",
-      "Ethics, bias and safe use",
+      "Prompting fundamentals and structured problem breakdown",
+      "Using AI for study notes, concept checks and exam preparation",
+      "Research, source checking and avoiding hallucinated citations",
+      "Building a small working AI prototype or study tool",
+      "AI ethics, bias, privacy and responsible academic use",
     ],
     waText: "Hi NATDS! I'm interested in the AI for Students program. Please share the syllabus.",
   },
@@ -364,10 +386,13 @@ export const EVENTS: EventItem[] = [
     location: "Corporate AI upskilling, Kathmandu",
     note: "An intensive AI and digital skills program for the IME Group team: interactive sessions, hands-on practice on real work tasks, and certification for every participant.",
     imagePaths: [
-      "/images/events/ime-group/group-image.png",
+      "/images/events/ime-group/group-image.jpg",
       "/images/events/ime-group/session.jpg",
       "/images/events/ime-group/certification.jpg",
-      "/images/events/ime-group/training-back-view.png",
+      "/images/events/ime-group/training-back-view.jpg",
+    ],
+    certificatePaths: [
+      "/images/events/ime-group/certification-female-participants.jpg",
     ],
   },
   {
@@ -385,8 +410,63 @@ export const EVENTS: EventItem[] = [
     feedback: [
       {
         name: "Prakriti Resource Center team",
+        role: "Programme & operations team",
+        org: "Prakriti Resource Center",
+        sectorId: "development",
+        duration: "0:48",
+        summary: "Team reflections on applying AI workflows to reporting, research synthesis and daily office documentation.",
+        aspect: "portrait",
+        uploadDate: "2026-12-06",
         src: "/videos/feedback/prc-feedback.mp4",
         poster: "/videos/feedback/prc-feedback-poster.jpg",
+      },
+      {
+        name: "PRC Participant 1",
+        role: "Workshop participant",
+        org: "Prakriti Resource Center",
+        sectorId: "development",
+        duration: "1:12",
+        summary: "Participant feedback on practical report drafting and document workflows covered in the on-site session.",
+        aspect: "portrait",
+        uploadDate: "2026-12-06",
+        src: "/videos/feedback/prc-participant-1.mp4",
+        poster: "/videos/feedback/prc-participant-1-poster.jpg",
+      },
+      {
+        name: "PRC Participant 2",
+        role: "Workshop participant",
+        org: "Prakriti Resource Center",
+        sectorId: "development",
+        duration: "0:39",
+        summary: "Participant reflection on learning structured prompting and review habits during the PRC training.",
+        aspect: "portrait",
+        uploadDate: "2026-12-06",
+        src: "/videos/feedback/prc-participant-2.mp4",
+        poster: "/videos/feedback/prc-participant-2-poster.jpg",
+      },
+      {
+        name: "PRC Participant 3",
+        role: "Workshop participant",
+        org: "Prakriti Resource Center",
+        sectorId: "development",
+        duration: "0:20",
+        summary: "Quick takeaway from the hands-on Prakriti Resource Center AI workshop.",
+        aspect: "portrait",
+        uploadDate: "2026-12-06",
+        src: "/videos/feedback/prc-participant-3.mp4",
+        poster: "/videos/feedback/prc-participant-3-poster.jpg",
+      },
+      {
+        name: "PRC Participant 4",
+        role: "Workshop participant",
+        org: "Prakriti Resource Center",
+        sectorId: "development",
+        duration: "0:30",
+        summary: "Participant feedback on putting AI tools to work across NGO programme documentation.",
+        aspect: "portrait",
+        uploadDate: "2026-12-06",
+        src: "/videos/feedback/prc-participant-4.mp4",
+        poster: "/videos/feedback/prc-participant-4-poster.jpg",
       },
     ],
   },
@@ -407,21 +487,49 @@ export const EVENTS: EventItem[] = [
     feedback: [
       {
         name: "Dr. Nava Raj Heka",
+        role: "Campus Chief",
+        org: "NIST Higher Education",
+        sectorId: "research",
+        duration: "0:06",
+        summary: "Campus Chief remarks following the AI for Researchers faculty program at NIST Higher Education.",
+        aspect: "portrait",
+        uploadDate: "2026-12-06",
         src: "/videos/feedback/dr-nava-raj-heka.mp4",
         poster: "/videos/feedback/dr-nava-raj-heka-poster.jpg",
       },
       {
         name: "Dr. Deelip Raj Pandey",
+        role: "Academic In-charge",
+        org: "NIST Higher Education",
+        sectorId: "research",
+        duration: "0:22",
+        summary: "Academic leadership perspective on integrating AI research workflows and verification habits into faculty work.",
+        aspect: "portrait",
+        uploadDate: "2026-12-06",
         src: "/videos/feedback/dr-deelip-raj-pandey.mp4",
         poster: "/videos/feedback/dr-deelip-raj-pandey-poster.jpg",
       },
       {
         name: "Dr. Sudeep K.C",
+        role: "Faculty member",
+        org: "NIST Higher Education",
+        sectorId: "research",
+        duration: "0:44",
+        summary: "Faculty feedback on applying AI-assisted literature review, synthesis and citation discipline.",
+        aspect: "portrait",
+        uploadDate: "2026-12-06",
         src: "/videos/feedback/dr-sudeep-kc.mp4",
         poster: "/videos/feedback/dr-sudeep-kc-poster.jpg",
       },
       {
         name: "Nitesh Kumar Patel",
+        role: "Faculty member",
+        org: "NIST Higher Education",
+        sectorId: "research",
+        duration: "0:07",
+        summary: "Short faculty takeaway from the NATDS Researcher Program at NIST Higher Education.",
+        aspect: "portrait",
+        uploadDate: "2026-12-06",
         src: "/videos/feedback/nitesh-kumar-patel.mp4",
         poster: "/videos/feedback/nitesh-kumar-patel-poster.jpg",
       },
@@ -465,11 +573,70 @@ export const EVENTS: EventItem[] = [
 ];
 
 /* ─────────────────────────────────────────────
-   Field Notes (editorial SEO snippets)
+   Campaign videos (curated briefs & program previews)
+───────────────────────────────────────────── */
+export const CAMPAIGN_VIDEOS: CampaignVideo[] = [
+  {
+    id: "camp-managers-intro",
+    title: "AI for Managers — program overview",
+    src: "/videos/campaign/ai-for-managers-intro.mp4",
+    poster: "/videos/campaign/ai-for-managers-intro-poster.jpg",
+    aspect: "portrait",
+    duration: "0:56",
+    caption: "An overview of the eight-session AI for Managers & Executives program for Nepali team leaders.",
+    sectorId: "managers",
+    uploadDate: "2026-12-06",
+  },
+  {
+    id: "camp-executive-brief",
+    title: "Executive AI brief — 12-second overview",
+    src: "/videos/campaign/executive-ai-brief.mp4",
+    poster: "/videos/campaign/executive-ai-brief-poster.jpg",
+    aspect: "landscape",
+    duration: "0:12",
+    caption: "Practical AI workflows built for Nepali executives, managers and operations teams.",
+    sectorId: "managers",
+    uploadDate: "2026-12-06",
+  },
+  {
+    id: "camp-leadership-clip",
+    title: "AI for leadership and team workflows",
+    src: "/videos/campaign/leadership-ai-clip.mp4",
+    poster: "/videos/campaign/leadership-ai-clip-poster.jpg",
+    aspect: "landscape",
+    duration: "0:24",
+    caption: "How structured AI habits and human review turn recurring team tasks into faster workflows.",
+    sectorId: "managers",
+    uploadDate: "2026-12-06",
+  },
+  {
+    id: "camp-natds-overview",
+    title: "NATDS training & automation overview",
+    src: "/videos/campaign/natds-overview-vertical.mp4",
+    poster: "/videos/campaign/natds-overview-vertical-poster.jpg",
+    aspect: "portrait",
+    duration: "0:20",
+    caption: "Hands-on AI training and custom workflow automation from NATDS in Kathmandu.",
+    sectorId: "general",
+    uploadDate: "2026-12-06",
+  },
+];
+
+/* ─────────────────────────────────────────────
+   Field Notes (editorial SEO snippets — newest first)
    → each note links to a static article at
      public/field-notes/<slug>.html — update both.
 ───────────────────────────────────────────── */
 export const FIELD_NOTES: FieldNote[] = [
+  {
+    id: "note-manager-prompts",
+    slug: "ai-prompts-for-managers-nepal",
+    title: "AI prompts every manager should save",
+    date: "Dec 2026",
+    excerpt:
+      "Six copy-ready prompts for reports, meetings, updates and decisions — plus the review habit that keeps the manager accountable.",
+    keywords: ["ai prompts for managers", "manager ai nepal", "ai literacy training kathmandu", "ai for managers nepal"],
+  },
   {
     id: "note-training-nepal",
     slug: "ai-training-in-nepal",
@@ -516,15 +683,6 @@ export const FIELD_NOTES: FieldNote[] = [
     keywords: ["ai for managers", "manager ai", "ai for managers nepal", "ai training kathmandu"],
   },
   {
-    id: "note-manager-prompts",
-    slug: "ai-prompts-for-managers-nepal",
-    title: "AI prompts every manager should save",
-    date: "Dec 2026",
-    excerpt:
-      "Six copy-ready prompts for reports, meetings, updates and decisions — plus the review habit that keeps the manager accountable.",
-    keywords: ["ai prompts for managers", "manager ai nepal", "ai literacy training kathmandu", "ai for managers nepal"],
-  },
-  {
     id: "note-business-kathmandu",
     slug: "ai-tools-for-business-kathmandu",
     title: "AI tools for business in Kathmandu: honest picks",
@@ -550,6 +708,54 @@ export const FIELD_NOTES: FieldNote[] = [
     excerpt:
       "Most Nepali organisations don't lack AI tools — they lack the workflows to use them. Why training beats tooling, and where to start.",
     keywords: ["ai training nepal", "ai upskilling", "digital skills kathmandu", "ai adoption nepal"],
+  },
+];
+
+/* ─────────────────────────────────────────────
+   Frequently asked questions (homepage FAQ + FAQPage JSON-LD)
+───────────────────────────────────────────── */
+export const FAQ_ITEMS: FAQItem[] = [
+  {
+    id: "faq-language",
+    question: "Are training sessions facilitated in English or Nepali?",
+    answer:
+      "Rooms are facilitated in English or Nepali — or a mix of both — depending on what helps your team work comfortably. Written materials, prompt libraries and certificates are provided in clear English, and custom AI tools can work across Nepali and English documents.",
+  },
+  {
+    id: "faq-privacy",
+    question: "How do you handle confidential company, client or research data?",
+    answer:
+      "Workshops use non-confidential or de-identified sample documents so sensitive customer, beneficiary or commercial records are never exposed. Every training includes practical boundaries on what staff can share with AI tools and when human review is required; custom automation pilots run on your own accounts.",
+  },
+  {
+    id: "faq-nontechnical",
+    question: "Do participants need a coding or technical background?",
+    answer:
+      "No. Most NATDS sessions are built for managers, programme staff, researchers, banking teams and operations leads with no coding background. Participants only need a laptop and familiarity with the reports, spreadsheets or documents they already handle at work.",
+  },
+  {
+    id: "faq-location",
+    question: "Do you train teams outside Kathmandu, such as in Pokhara or on-site?",
+    answer:
+      "NATDS is based in Kathmandu and delivers on-site workshops across the Kathmandu Valley, live online cohorts nationwide, and tailored on-site sessions in Pokhara and other cities by arrangement. Share your location, team size and preferred format on WhatsApp to discuss scheduling.",
+  },
+  {
+    id: "faq-verify",
+    question: "Do participants receive certificates that can be verified online?",
+    answer:
+      "Yes. Participants who complete our training programs receive a numbered NATDS certificate whose ID can be verified anytime on our public certificate verification page at /verify/.",
+  },
+  {
+    id: "faq-scoping",
+    question: "How are team workshops and automation pilots scoped?",
+    answer:
+      "Scope, schedule and fees depend on group size, sector workflows and whether you need training alone or a workflow automation pilot. Message us on WhatsApp with your team role, headcount and one recurring task you want to improve, and we will share a tailored outline.",
+  },
+  {
+    id: "faq-numbers",
+    question: "Which WhatsApp number should I message?",
+    answer:
+      "For corporate team training, the Researcher Program, workflow automation or general enquiries, message +977 981-8488715. For individual or team intake into AI for Managers & Executives, message the dedicated Managers intake line at +977 974-7887484.",
   },
 ];
 

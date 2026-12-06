@@ -1,16 +1,28 @@
-import {AnimatePresence, motion} from "motion/react";
+import {AnimatePresence, motion, useReducedMotion} from "motion/react";
 import {useRef} from "react";
-import {SECTORS, waLink} from "@/data";
+import {MediaSlot} from "@/components/media/MediaSlot";
+import {EVENTS, SECTORS, waLink} from "@/data";
+import type {FeedbackItem} from "@/types";
 
 interface SectorsProps {
   activeId: string;
   onChange: (id: string) => void;
 }
 
+function getSectorClip(sectorId: string): FeedbackItem | undefined {
+  for (const ev of EVENTS) {
+    const match = ev.feedback?.find((item) => item.sectorId === sectorId);
+    if (match) return match;
+  }
+  return undefined;
+}
+
 export function Sectors({activeId, onChange}: SectorsProps) {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const reduceMotion = useReducedMotion();
   const index = Math.max(0, SECTORS.findIndex((s) => s.id === activeId));
   const sector = SECTORS[index];
+  const clip = getSectorClip(sector.id);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const keys: Record<string, number> = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1};
@@ -54,7 +66,7 @@ export function Sectors({activeId, onChange}: SectorsProps) {
                   aria-controls="sector-panel"
                   tabIndex={active ? 0 : -1}
                   onClick={() => onChange(s.id)}
-                  className={`relative shrink-0 rounded-[3px] border px-4 py-3 text-left transition-colors lg:rounded-none lg:border-0 lg:border-t lg:px-0 lg:py-5 lg:pl-6 ${
+                  className={`relative min-h-[44px] shrink-0 rounded-[3px] border px-4 py-3 text-left transition-colors lg:rounded-none lg:border-0 lg:border-t lg:px-0 lg:py-5 lg:pl-6 ${
                     active
                       ? "border-snow bg-snow text-ink lg:border-line-dark lg:bg-transparent lg:text-snow"
                       : "border-line-dark text-glacier hover:text-snow"
@@ -62,7 +74,7 @@ export function Sectors({activeId, onChange}: SectorsProps) {
                 >
                   {active && (
                     <motion.span
-                      layoutId="sector-bar"
+                      layoutId={reduceMotion ? undefined : "sector-bar"}
                       className="absolute inset-y-0 left-0 hidden w-[3px] bg-crimson lg:block"
                     />
                   )}
@@ -81,10 +93,10 @@ export function Sectors({activeId, onChange}: SectorsProps) {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={sector.id}
-                initial={{opacity: 0, y: 10}}
+                initial={reduceMotion ? false : {opacity: 0, y: 10}}
                 animate={{opacity: 1, y: 0}}
-                exit={{opacity: 0, y: -6}}
-                transition={{duration: 0.25}}
+                exit={reduceMotion ? undefined : {opacity: 0, y: -6}}
+                transition={{duration: reduceMotion ? 0 : 0.25}}
               >
                 <h3 className="display-md text-[1.8rem] text-snow sm:text-[2.3rem]">{sector.headline}</h3>
                 <p className="mt-5 max-w-[40rem] text-[1.05rem] leading-[1.65] text-glacier">{sector.summary}</p>
@@ -97,6 +109,33 @@ export function Sectors({activeId, onChange}: SectorsProps) {
                     </li>
                   ))}
                 </ul>
+
+                {clip && (
+                  <div className="mt-8 grid grid-cols-1 gap-5 rounded-[4px] border border-line-dark bg-night-2 p-5 sm:grid-cols-12 sm:items-center">
+                    <div className="sm:col-span-4">
+                      <MediaSlot
+                        src={clip.src}
+                        poster={clip.poster}
+                        title={`${clip.name}${clip.org ? `, ${clip.org}` : ""}`}
+                        duration={clip.duration}
+                        aspect={clip.aspect === "landscape" ? "landscape" : "portrait"}
+                        className={
+                          clip.aspect === "landscape"
+                            ? "aspect-video w-full rounded-[4px]"
+                            : "mx-auto aspect-[9/16] w-full max-w-[11rem] rounded-[4px]"
+                        }
+                      />
+                    </div>
+                    <div className="sm:col-span-8">
+                      <p className="label !text-glacier/80">In the room · {clip.org ?? sector.name}</p>
+                      <p className="display-sm mt-1.5 text-[1.15rem] text-snow">{clip.name}</p>
+                      {clip.role && <p className="mt-0.5 text-[0.88rem] text-glacier/85">{clip.role}</p>}
+                      {clip.summary && (
+                        <p className="mt-3 text-[0.95rem] leading-[1.6] text-glacier">{clip.summary}</p>
+                      )}
+                    </div>
+                  </div>
+                )}
 
                 <div className="mt-8 flex flex-col gap-6 border-t border-line-dark pt-6 sm:flex-row sm:items-end sm:justify-between">
                   <dl className="space-y-3">
@@ -115,7 +154,7 @@ export function Sectors({activeId, onChange}: SectorsProps) {
                     href={waLink(sector.waText)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-primary shrink-0"
+                    className="btn btn-primary min-h-[44px] shrink-0"
                   >
                     Talk to us about your project
                   </a>

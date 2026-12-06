@@ -44,6 +44,9 @@ export interface TrainingProgram {
   description: string;
   target: string;
   duration: string;
+  format?: string;
+  detailSlug?: string;
+  intakeNote?: string;
   featured?: boolean;
   syllabus: string[];
   waText: string;
@@ -66,6 +69,33 @@ export interface FeedbackItem {
   name: string;
   src: string;
   poster?: string;
+  role?: string;
+  org?: string;
+  sectorId?: string;
+  duration?: string;
+  summary?: string;
+  aspect?: "portrait" | "landscape";
+  /** ISO-8601 date ("YYYY-MM-DD") used for VideoObject structured data */
+  uploadDate?: string;
+}
+
+export interface CampaignVideo {
+  id: string;
+  title: string;
+  src: string;
+  poster: string;
+  aspect: "portrait" | "landscape";
+  duration?: string;
+  caption?: string;
+  sectorId?: string;
+  /** ISO-8601 date ("YYYY-MM-DD") used for VideoObject structured data */
+  uploadDate?: string;
+}
+
+export interface FAQItem {
+  id: string;
+  question: string;
+  answer: string;
 }
 
 export interface EventItem {
@@ -99,6 +129,7 @@ export interface ApproachPoint {
 export interface HeroMedia {
   poster: string;
   video: string;
+  videoPoster?: string;
   /** set true once a real file exists at /videos/hero.mp4 */
   videoActive?: boolean;
 }

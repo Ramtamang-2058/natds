@@ -43,7 +43,7 @@ export function Navbar(props: NavbarProps) {
                 href={link.href ?? `#${link.id}`}
                 onClick={isPage ? undefined : handleNavClick(link.id)}
                 aria-current={active ? "true" : undefined}
-                className={`relative px-3.5 py-2 text-[0.92rem] font-medium transition-colors ${
+                className={`relative inline-flex min-h-[44px] items-center px-3.5 py-2 text-[0.92rem] font-medium transition-colors ${
                   active ? "text-ink" : "text-ink-2 hover:text-ink"
                 }`}
               >

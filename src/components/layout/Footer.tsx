@@ -26,13 +26,13 @@ export function Footer(props: FooterProps) {
             </p>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 content-start gap-x-6 gap-y-2 md:col-span-3">
+          <nav aria-label="Footer" className="grid grid-cols-2 content-start gap-x-6 gap-y-1 md:col-span-3">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.id}
                 href={link.href ?? `#${link.id}`}
                 onClick={link.href ? undefined : handleNavClick(link.id)}
-                className="text-[0.95rem] text-ink-2 transition-colors hover:text-crimson"
+                className="inline-flex min-h-[44px] items-center text-[0.95rem] text-ink-2 transition-colors hover:text-crimson"
               >
                 {link.label}
               </a>
@@ -46,10 +46,12 @@ export function Footer(props: FooterProps) {
           </div>
         </div>
 
-        <nav aria-label="More from NATDS" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-6 text-[0.9rem] text-ink-2">
-          <a href="/locations/nepal.html" className="transition-colors hover:text-crimson">Where we work</a>
-          <a href="/services/software-and-app-development.html" className="transition-colors hover:text-crimson">Software &amp; mobile apps</a>
-          <a href="/field-notes/ai-training-in-nepal.html" className="transition-colors hover:text-crimson">AI training guides</a>
+        <nav aria-label="More from NATDS" className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-[0.9rem] text-ink-2">
+          <a href="/field-notes/" className="inline-flex min-h-[44px] items-center transition-colors hover:text-crimson">All field notes</a>
+          <a href="/gallery/" className="inline-flex min-h-[44px] items-center transition-colors hover:text-crimson">Training gallery</a>
+          <a href="/verify/" className="inline-flex min-h-[44px] items-center transition-colors hover:text-crimson">Verify a certificate</a>
+          <a href="/locations/nepal.html" className="inline-flex min-h-[44px] items-center transition-colors hover:text-crimson">Where we work</a>
+          <a href="/services/software-and-app-development.html" className="inline-flex min-h-[44px] items-center transition-colors hover:text-crimson">Software &amp; mobile apps</a>
         </nav>
 
         <div className="mt-12 flex flex-col justify-between gap-2 border-t border-line pt-6 text-[0.85rem] text-ink-3 sm:flex-row">

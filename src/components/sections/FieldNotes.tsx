@@ -1,9 +1,11 @@
-import {ArrowUpRight} from "lucide-react";
+import {ArrowRight, ArrowUpRight} from "lucide-react";
 import {FIELD_NOTES} from "@/data";
 
 export function FieldNotes() {
+  const latestNotes = FIELD_NOTES.slice(0, 4);
+
   return (
-    <section id="notes" className="bg-mist py-16 lg:py-20">
+    <section id="notes" className="border-t border-line bg-snow py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12">
           <h2 className="display-md text-[2.2rem] text-ink sm:text-[3rem] lg:col-span-6 lg:text-[3.6rem]">
@@ -16,11 +18,11 @@ export function FieldNotes() {
         </div>
 
         <ul className="mt-10 border-t-2 border-ink">
-          {FIELD_NOTES.map((note) => (
+          {latestNotes.map((note) => (
             <li key={note.id} id={note.id} className="border-b border-line">
               <a
                 href={`/field-notes/${note.slug}.html`}
-                className="group grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6"
+                className="group grid min-h-[44px] grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6"
               >
                 <span className="label sm:col-span-2 sm:pt-1.5">{note.date}</span>
                 <span className="sm:col-span-9">
@@ -39,6 +41,16 @@ export function FieldNotes() {
             </li>
           ))}
         </ul>
+
+        <div className="mt-8 flex items-center justify-between gap-4">
+          <a
+            href="/field-notes/"
+            className="btn btn-outline min-h-[44px]"
+          >
+            All field notes ({FIELD_NOTES.length})
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );
