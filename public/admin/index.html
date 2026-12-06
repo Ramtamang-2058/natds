@@ -151,34 +151,69 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:.83rem;col
     });
   }
 
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
-    });
+  function clearRows() {
+    while (rows.firstChild) rows.removeChild(rows.firstChild);
+  }
+
+  function cell(cls, text) {
+    var td = document.createElement("td");
+    if (cls) td.className = cls;
+    if (text != null) td.textContent = text;
+    return td;
   }
 
   function render() {
     var q = (filter.value || "").trim().toLowerCase();
     var list = records.filter(function (r) {
       if (!q) return true;
-      return (r.name + " " + r.id + " " + r.programme).toLowerCase().indexOf(q) !== -1;
+      return (String(r.name || "") + " " + String(r.id || "") + " " + String(r.programme || "")).toLowerCase().indexOf(q) !== -1;
     });
-    rows.innerHTML = list
-      .map(function (r) {
-        return (
-          "<tr>" +
-          '<td class="id">' + esc(r.id) + "</td>" +
-          "<td><strong>" + esc(r.name) + "</strong></td>" +
-          "<td>" + esc(r.programme) + "</td>" +
-          "<td>" + esc(r.batch || "—") + "</td>" +
-          "<td>" + esc(V.formatDate(r.date)) + "</td>" +
-          '<td class="email">' + esc(r.email || "") + (r.altEmail ? "<br>" + esc(r.altEmail) : "") + "</td>" +
-          "<td>" + (r.revoked ? '<span class="pill no">Revoked</span>' : '<span class="pill ok">Active</span>') + "</td>" +
-          '<td><button class="copy" data-id="' + esc(r.id) + '" type="button">Copy ID</button></td>' +
-          "</tr>"
-        );
-      })
-      .join("");
+    clearRows();
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      var tr = document.createElement("tr");
+
+      tr.appendChild(cell("id", r.id));
+
+      var nameTd = document.createElement("td");
+      var strong = document.createElement("strong");
+      strong.textContent = r.name || "";
+      nameTd.appendChild(strong);
+      tr.appendChild(nameTd);
+
+      tr.appendChild(cell(null, r.programme || ""));
+      tr.appendChild(cell(null, r.batch || "\u2014"));
+      tr.appendChild(cell(null, V.formatDate(r.date)));
+
+      var emailTd = document.createElement("td");
+      emailTd.className = "email";
+      emailTd.appendChild(document.createTextNode(r.email || ""));
+      if (r.altEmail) {
+        emailTd.appendChild(document.createElement("br"));
+        emailTd.appendChild(document.createTextNode(r.altEmail));
+      }
+      tr.appendChild(emailTd);
+
+      var statusTd = document.createElement("td");
+      var pill = document.createElement("span");
+      pill.className = r.revoked ? "pill no" : "pill ok";
+      pill.textContent = r.revoked ? "Revoked" : "Active";
+      statusTd.appendChild(pill);
+      tr.appendChild(statusTd);
+
+      var actionTd = document.createElement("td");
+      var copyBtn = document.createElement("button");
+      copyBtn.className = "copy";
+      copyBtn.type = "button";
+      copyBtn.dataset.id = r.id;
+      copyBtn.textContent = "Copy ID";
+      actionTd.appendChild(copyBtn);
+      tr.appendChild(actionTd);
+
+      frag.appendChild(tr);
+    }
+    rows.appendChild(frag);
     count.textContent = list.length + " of " + records.length + " records";
   }
 
@@ -195,7 +230,13 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:.83rem;col
         render();
       })
       .catch(function () {
-        rows.innerHTML = '<tr><td colspan="8">Could not load records.dat — check your connection.</td></tr>';
+        clearRows();
+        var tr = document.createElement("tr");
+        var td = document.createElement("td");
+        td.colSpan = 8;
+        td.textContent = "Could not load records.dat \u2014 check your connection.";
+        tr.appendChild(td);
+        rows.appendChild(tr);
       });
   }
 
@@ -216,6 +257,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:.83rem;col
   document.getElementById("lock").addEventListener("click", function () {
     records = [];
     unlocked = false;
+    clearRows();
+    count.textContent = "";
     try { sessionStorage.removeItem("natds-admin"); } catch (e) {}
     panel.classList.add("hidden");
     gate.classList.remove("hidden");

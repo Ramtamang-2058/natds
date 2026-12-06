@@ -11,6 +11,12 @@
 <meta property="og:description" content="Confirm a NATDS certificate of completion by its ID.">
 <meta property="og:url" content="https://natds.safalai.com.np/verify/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://natds.safalai.com.np/images/og-image.png">
+<meta property="og:image:alt" content="NATDS — Nepal AI and Tech Digital Solution">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Verify a certificate — NATDS">
+<meta name="twitter:description" content="Confirm a NATDS certificate of completion by its ID.">
+<meta name="twitter:image" content="https://natds.safalai.com.np/images/og-image.png">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.png">
 <style>
@@ -141,56 +147,62 @@ footer a{color:var(--ink-2)}
     try { s.setItem("natds-verify-attempts", JSON.stringify(state)); } catch (e) {}
   }
 
-  function esc(str) {
-    return String(str).replace(/[&<>"']/g, function (c) {
-      return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
-    });
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
   }
 
-  function show(html) { out.innerHTML = html; }
+  function badge(label, withDot) {
+    var b = el("span", "badge");
+    if (withDot) b.appendChild(el("span", "dot"));
+    b.appendChild(document.createTextNode(label));
+    return b;
+  }
+
+  function show(node) {
+    while (out.firstChild) out.removeChild(out.firstChild);
+    out.appendChild(node);
+  }
 
   function notFound(id) {
-    show(
-      '<div class="result-card bad">' +
-        '<span class="badge"><span class="dot"></span>No record found</span>' +
-        '<p class="msg">No record found. Check the ID or contact NATDS.</p>' +
-        '<p class="meta-id">' + esc(id) + "</p>" +
-      "</div>"
-    );
+    var card = el("div", "result-card bad");
+    card.appendChild(badge("No record found", true));
+    card.appendChild(el("p", "msg", "No record found. Check the ID or contact NATDS."));
+    card.appendChild(el("p", "meta-id", id));
+    show(card);
   }
 
   function denied() {
-    show(
-      '<div class="result-card neutral">' +
-        '<span class="badge">Too many attempts</span>' +
-        '<p class="msg">Too many attempts from this device. Please try again in a few minutes, or contact NATDS directly.</p>' +
-      "</div>"
-    );
+    var card = el("div", "result-card neutral");
+    card.appendChild(badge("Too many attempts", false));
+    card.appendChild(el("p", "msg", "Too many attempts from this device. Please try again in a few minutes, or contact NATDS directly."));
+    show(card);
   }
 
   function render(rec, id) {
     if (rec.revoked) {
-      show(
-        '<div class="result-card bad">' +
-          '<span class="badge"><span class="dot"></span>Revoked</span>' +
-          '<p class="msg">This certificate has been revoked by NATDS and is no longer valid.</p>' +
-          '<p class="meta-id">' + esc(id) + "</p>" +
-        "</div>"
-      );
+      var revCard = el("div", "result-card bad");
+      revCard.appendChild(badge("Revoked", true));
+      revCard.appendChild(el("p", "msg", "This certificate has been revoked by NATDS and is no longer valid."));
+      revCard.appendChild(el("p", "meta-id", id));
+      show(revCard);
       return;
     }
-    show(
-      '<div class="result-card ok">' +
-        '<span class="badge"><span class="dot"></span>Valid certificate</span>' +
-        "<h2>" + esc(rec.name) + "</h2>" +
-        '<p class="prog">' + esc(rec.programme) + "</p>" +
-        '<p class="issued">Issued ' + esc(V.formatDate(rec.date)) + "</p>" +
-        '<div class="actions">' +
-          '<a href="/certificate/?id=' + encodeURIComponent(id) + '">View certificate</a>' +
-        "</div>" +
-        '<p class="meta-id">' + esc(rec.id) + "</p>" +
-      "</div>"
-    );
+    var okCard = el("div", "result-card ok");
+    okCard.appendChild(badge("Valid certificate", true));
+    okCard.appendChild(el("h2", null, rec.name));
+    okCard.appendChild(el("p", "prog", rec.programme));
+    okCard.appendChild(el("p", "issued", "Issued " + V.formatDate(rec.date)));
+    var actions = el("div", "actions");
+    var link = document.createElement("a");
+    link.href = "/certificate/?id=" + encodeURIComponent(id);
+    link.textContent = "View certificate";
+    actions.appendChild(link);
+    okCard.appendChild(actions);
+    okCard.appendChild(el("p", "meta-id", rec.id));
+    show(okCard);
   }
 
   function verify(rawId) {
@@ -204,7 +216,9 @@ footer a{color:var(--ink-2)}
     if (!V.isValidFormat(id)) { notFound(id); return; }
 
     button.disabled = true;
-    show('<div class="result-card neutral"><p class="msg">Checking…</p></div>');
+    var checkingCard = el("div", "result-card neutral");
+    checkingCard.appendChild(el("p", "msg", "Checking\u2026"));
+    show(checkingCard);
 
     var ready = cache
       ? Promise.resolve(cache)
@@ -230,12 +244,10 @@ footer a{color:var(--ink-2)}
       })
       .catch(function () {
         button.disabled = false;
-        show(
-          '<div class="result-card neutral">' +
-            '<span class="badge">Connection problem</span>' +
-            '<p class="msg">Could not reach the verification service. Check your connection and try again.</p>' +
-          "</div>"
-        );
+        var errCard = el("div", "result-card neutral");
+        errCard.appendChild(badge("Connection problem", false));
+        errCard.appendChild(el("p", "msg", "Could not reach the verification service. Check your connection and try again."));
+        show(errCard);
       });
   }
 
