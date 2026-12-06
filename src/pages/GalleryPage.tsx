@@ -2,6 +2,73 @@ import {MediaSlot} from "@/components/media/MediaSlot";
 import {BRAND, EVENTS, waLink} from "@/data";
 import type {EventItem} from "@/types";
 
+function Certificates({event}: {event: EventItem}) {
+  const certs = event.certificatePaths;
+  if (!certs || certs.length === 0) return null;
+  const previewCount = Math.min(4, certs.length);
+  const preview = certs.slice(0, previewCount);
+  const rest = certs.slice(previewCount);
+
+  const tile = (src: string, i: number) => (
+    <MediaSlot
+      key={src}
+      src={src}
+      alt={`${event.title}, certificate handover ${i + 1}`}
+      placeholderLabel={`${event.id}/certificates/…`}
+      className="photo-filter aspect-[3/4] w-full rounded-[4px]"
+    />
+  );
+
+  return (
+    <div className="mt-12">
+      <p className="label text-ink-3">Certificate handover · {certs.length}</p>
+      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+        {preview.map((src, i) => tile(src, i))}
+      </div>
+
+      {rest.length > 0 && (
+        <details className="group mt-3">
+          <summary className="label inline-flex cursor-pointer list-none items-center gap-2 text-ink-2 marker:content-none">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-line text-ink-2 transition-[color,border-color,transform] duration-300 group-open:rotate-90 group-open:border-ink group-open:text-ink">
+              +
+            </span>
+            Show all {certs.length} certificate photos
+          </summary>
+          <div className="cert-extra mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+            {rest.map((src, i) => tile(src, previewCount + i))}
+          </div>
+        </details>
+      )}
+    </div>
+  );
+}
+
+function Feedback({event}: {event: EventItem}) {
+  if (!event.feedback || event.feedback.length === 0) return null;
+
+  return (
+    <div className="mt-12">
+      <p className="label text-ink-3">In their words</p>
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {event.feedback.map((item) => (
+          <figure key={item.src}>
+            <video
+              className="photo-filter aspect-video w-full rounded-[4px] bg-night object-cover"
+              src={item.src}
+              poster={item.poster}
+              controls
+              preload="none"
+              playsInline
+              aria-label={`Feedback from ${item.name}`}
+            />
+            <figcaption className="mt-2 text-[0.9rem] text-ink-2">{item.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Album({event, index}: {event: EventItem; index: number}) {
   const [lead, ...rest] = event.imagePaths;
   const flip = index % 2 === 1;
@@ -10,10 +77,21 @@ function Album({event, index}: {event: EventItem; index: number}) {
     <section id={event.id} className="scroll-mt-24 border-t border-line pt-12 lg:pt-16">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
         <div className={`lg:col-span-4 ${flip ? "lg:order-2 lg:col-start-9" : ""}`}>
-          <p className="label text-crimson">
-            {event.sector}
-            {event.date ? ` · ${event.date}` : ""}
-          </p>
+          <div className="flex items-center gap-3">
+            {event.logo && (
+              <img
+                src={event.logo}
+                alt={`${event.title} logo`}
+                loading="lazy"
+                decoding="async"
+                className="h-10 w-auto"
+              />
+            )}
+            <p className="label text-crimson">
+              {event.sector}
+              {event.date ? ` · ${event.date}` : ""}
+            </p>
+          </div>
           <h2 className="display-md mt-2 text-[2rem] text-ink sm:text-[2.5rem]">{event.title}</h2>
           <p className="mt-1 text-[0.95rem] text-ink-3">{event.location}</p>
           <p className="mt-5 text-[1.02rem] leading-[1.65] text-ink-2">{event.note}</p>
@@ -39,7 +117,7 @@ function Album({event, index}: {event: EventItem; index: number}) {
                 src={lead}
                 alt={`${event.title}, training photograph 1`}
                 placeholderLabel={`${event.id}/…`}
-                className="col-span-3 aspect-[16/9] w-full rounded-[4px]"
+                className="photo-filter col-span-3 aspect-[16/9] w-full rounded-[4px]"
               />
               {rest.map((src, i) => (
                 <MediaSlot
@@ -47,7 +125,7 @@ function Album({event, index}: {event: EventItem; index: number}) {
                   src={src}
                   alt={`${event.title}, training photograph ${i + 2}`}
                   placeholderLabel={`${event.id}/…`}
-                  className="aspect-square w-full rounded-[4px]"
+                  className="photo-filter aspect-square w-full rounded-[4px]"
                 />
               ))}
             </div>
@@ -65,10 +143,10 @@ function Album({event, index}: {event: EventItem; index: number}) {
               {event.videoPaths.map((src, i) => (
                 <video
                   key={src}
-                  className="aspect-video w-full rounded-[4px] bg-night object-cover"
+                  className="photo-filter aspect-video w-full rounded-[4px] bg-night object-cover"
                   src={src}
                   controls
-                  preload="metadata"
+                  preload="none"
                   aria-label={`${event.title}, clip ${i + 1}`}
                 />
               ))}
@@ -76,6 +154,9 @@ function Album({event, index}: {event: EventItem; index: number}) {
           )}
         </div>
       </div>
+
+      <Certificates event={event} />
+      <Feedback event={event} />
     </section>
   );
 }

@@ -382,6 +382,13 @@ export const EVENTS: EventItem[] = [
       "/images/events/prakriti-resource-center/trainees-reading-board.jpeg",
       "/images/events/prakriti-resource-center/trainee-asking-question.jpeg",
     ],
+    feedback: [
+      {
+        name: "Prakriti Resource Center team",
+        src: "/videos/feedback/prc-feedback.mp4",
+        poster: "/videos/feedback/prc-feedback-poster.jpg",
+      },
+    ],
   },
   {
     id: "nist-higher-education",
@@ -397,6 +404,44 @@ export const EVENTS: EventItem[] = [
       "/images/events/nist-higher-education/college-leadership.jpeg",
     ],
     videoPaths: [],
+    feedback: [
+      {
+        name: "Dr. Nava Raj Heka",
+        src: "/videos/feedback/dr-nava-raj-heka.mp4",
+        poster: "/videos/feedback/dr-nava-raj-heka-poster.jpg",
+      },
+      {
+        name: "Dr. Deelip Raj Pandey",
+        src: "/videos/feedback/dr-deelip-raj-pandey.mp4",
+        poster: "/videos/feedback/dr-deelip-raj-pandey-poster.jpg",
+      },
+      {
+        name: "Dr. Sudeep K.C",
+        src: "/videos/feedback/dr-sudeep-kc.mp4",
+        poster: "/videos/feedback/dr-sudeep-kc-poster.jpg",
+      },
+      {
+        name: "Nitesh Kumar Patel",
+        src: "/videos/feedback/nitesh-kumar-patel.mp4",
+        poster: "/videos/feedback/nitesh-kumar-patel-poster.jpg",
+      },
+    ],
+    certificatePaths: [
+      "/images/events/nist-higher-education/certificates/dr-deelip-raj-pandey.jpeg",
+      "/images/events/nist-higher-education/certificates/dr-era-tuladhar.jpeg",
+      "/images/events/nist-higher-education/certificates/dr-sarala-manandhar.jpeg",
+      "/images/events/nist-higher-education/certificates/dr-sudeep-kc.jpeg",
+      "/images/events/nist-higher-education/certificates/ashik-tiwari.jpeg",
+      "/images/events/nist-higher-education/certificates/smarika-dahal.jpeg",
+      "/images/events/nist-higher-education/certificates/nitesh-kumar-patel.jpeg",
+      "/images/events/nist-higher-education/certificates/sangita-shakya.jpeg",
+      "/images/events/nist-higher-education/certificates/sujana-shakya.jpeg",
+      "/images/events/nist-higher-education/certificates/adit-sangroula.jpeg",
+      "/images/events/nist-higher-education/certificates/unidentified-1.jpeg",
+      "/images/events/nist-higher-education/certificates/unidentified-2.jpeg",
+      "/images/events/nist-higher-education/certificates/unidentified-3.jpeg",
+      "/images/events/nist-higher-education/certificates/unidentified-4.jpeg",
+    ],
     participants: [
       "Dr. Deelip Raj Pandey",
       "Dr. Era Tuladhar",

@@ -62,6 +62,12 @@ export interface FieldNote {
   keywords: string[];
 }
 
+export interface FeedbackItem {
+  name: string;
+  src: string;
+  poster?: string;
+}
+
 export interface EventItem {
   id: string;
   title: string;
@@ -70,9 +76,15 @@ export interface EventItem {
   note: string;
   /** Optional label shown on the gallery album, e.g. "December 2026". */
   date?: string;
+  /** Optional organisation logo shown beside the album title. */
+  logo?: string;
   imagePaths: string[];
   /** Optional clips rendered under the album photos. */
   videoPaths?: string[];
+  /** Participant feedback clips shown as social proof. */
+  feedback?: FeedbackItem[];
+  /** Certificate handover photos shown in the album's certification block. */
+  certificatePaths?: string[];
   /** Participant names shown on the album — names only, never emails. */
   participants?: string[];
 }

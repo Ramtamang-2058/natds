@@ -191,3 +191,19 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .reel-progress { animation: none; transform: scaleX(1); }
 }
+
+/* ── Gallery photography: one consistent, subtle treatment ── */
+.photo-filter { filter: saturate(0.96) contrast(1.02); }
+
+/* Gallery motion — hover + open states only, no scroll reveals */
+.photo-filter { transition: filter 0.35s ease, transform 0.35s ease; }
+.photo-filter:hover { filter: saturate(1.04) contrast(1.03); }
+details[open] .cert-extra { animation: cert-reveal 0.35s ease both; }
+@keyframes cert-reveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-filter { transition: none; }
+  details[open] .cert-extra { animation: none; }
+}

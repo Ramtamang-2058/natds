@@ -38,3 +38,6 @@ outbox/
 
 # Local staging for raw event media (photos/videos of feedback — never commit)
 nist_higher_education_faculty_ai_for_researcher_training_december/
+# Raw source media for social campaigns / PRC feedback (never commit)
+prc/
+new_social_media_post/
