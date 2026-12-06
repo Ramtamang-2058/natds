@@ -7,7 +7,7 @@ const origin = 'https://natds.safalai.com.np';
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 assert.equal(urls.length, new Set(urls).size, 'Duplicate sitemap URLs');
-assert.equal(urls.length, 21, 'Expected homepage, nine articles, five training pages, three location pages, one services page, the gallery page and the verify page');
+assert.equal(urls.length, 22, 'Expected homepage, field notes index, nine articles, five training pages, three location pages, one services page, the gallery page and the verify page');
 const titles = new Set();
 
 for (const url of urls) {
@@ -21,11 +21,20 @@ for (const url of urls) {
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `Expected one visible H1: ${url}`);
   assert.ok(html.includes(`<link rel="canonical" href="${url}"`), `Canonical mismatch: ${url}`);
   assert.match(html, /<meta name="description" content="[^"]+"/, `Missing description: ${url}`);
+  const ogImageMatch = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i)
+    || html.match(/<meta\s+content="([^"]+)"\s+property="og:image"/i);
+  assert.ok(ogImageMatch, `Missing og:image: ${url}`);
+  const ogImageUrl = ogImageMatch[1];
+  assert.ok(ogImageUrl.startsWith(`${origin}/`), `Unexpected og:image origin (${ogImageUrl}): ${url}`);
+  const ogImagePath = new URL(ogImageUrl).pathname;
+  await access(`dist${ogImagePath}`).catch(() => {
+    throw new Error(`Missing og:image asset ${ogImagePath} in ${url}`);
+  });
   assert.doesNotMatch(html, /<meta[^>]+content="[^"]*noindex/, `Unexpected noindex: ${url}`);
   for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     JSON.parse(match[1]);
   }
-  for (const match of html.matchAll(/(?:href|src)="(\/[^"#?]*)[^\"]*"/g)) {
+  for (const match of html.matchAll(/(?:href|src|poster)="(\/[^"#?]*)[^\"]*"/g)) {
     const target = match[1];
     if (target.startsWith('//')) continue;
     await access(`dist${target}${target.endsWith('/') ? 'index.html' : ''}`).catch(() => {

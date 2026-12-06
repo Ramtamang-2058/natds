@@ -34,20 +34,20 @@ npm run clean    # rm -rf dist
 
 | Directory | Purpose |
 |-----------|---------|
-| `pages/` | `HomePage.tsx` (only page; single-page site, no router) |
-| `components/sections/` | Hero, Sectors, Services, Programs, Work, Approach, FieldNotes, Contact |
+| `pages/` | `HomePage.tsx`, `TrainingPage.tsx`, `GalleryPage.tsx`, `FieldNotesIndexPage.tsx` |
+| `components/sections/` | Hero, Sectors, Services, Programs, Work, Approach, FAQ, FieldNotes, Contact |
 | `components/layout/` | Navbar, Footer, WhatsAppDock |
-| `components/media/` | `MediaSlot.tsx` (media with ken-burns + graceful placeholder) |
+| `components/media/` | `MediaSlot.tsx` (priority/lazy images + progressive click-to-play video facade + placeholder) |
 | `hooks/` | `useNavigation.ts` (smooth-scroll + active section) |
 | `types/` | TypeScript interfaces |
-| `data.ts` | **All content** — brand, `waLink()`, clients, sectors, services, programs, events, field notes, approach |
+| `data.ts` | **All content** — brand, `waLink()`, clients, sectors, services, programs, events, campaign videos, field notes, FAQ, approach |
 | `App.tsx`, `main.tsx`, `index.css` | Root wiring + design system |
 
 **Routing:** none (single page). Nav links smooth-scroll to `#section-id` anchors via `useNavigation`.
 
-**Static training pages:** `TRAINING_PAGES` and `TRAINING_COPY` in `src/data.ts` feed `src/pages/TrainingPage.tsx`. `npm run build` runs `scripts/prerender.mjs` after Vite: it prerenders the homepage, emits `/training/<slug>/index.html` and adds training URLs to the built sitemap. These are static documents, with no client router or runtime server. Use `npm run preview` after building to review training URLs; the development server only serves the homepage. Do not edit generated pages in `dist/`. The homepage hydrates its prerendered HTML. Keep components safe to render without browser globals outside effects/event handlers. Update the expected page count in `scripts/check-seo.mjs` when adding pages.
+**Static prerendered pages:** `TRAINING_PAGES` and `TRAINING_COPY` in `src/data.ts` feed `src/pages/TrainingPage.tsx`; `EVENTS` feeds `src/pages/GalleryPage.tsx`; `FIELD_NOTES` feeds `src/pages/FieldNotesIndexPage.tsx`. `npm run build` runs `scripts/prerender.mjs` after Vite: it prerenders the homepage (injecting `FAQPage` JSON-LD from `FAQ_ITEMS`), emits `/training/<slug>/index.html`, `/gallery/index.html` (with `VideoObject` JSON-LD) and `/field-notes/index.html` (`CollectionPage`), and adds training URLs to the built sitemap (**22** URLs total). These are static documents, with no client router or runtime server. Use `npm run preview` after building to review static URLs; the development server only serves the homepage. Do not edit generated pages in `dist/`. The homepage hydrates its prerendered HTML. Keep components safe to render without browser globals outside effects/event handlers. Update the expected page count (`22`) in `scripts/check-seo.mjs` when adding pages.
 
-**Section order (mirrors `HomePage.tsx`):** Hero (`#top`, sector index + "worked with" strip) → Sectors (`#sectors`) → Services (`#services`) → Programs (`#programs`) → Work (`#work`) → Approach → FieldNotes (`#notes`) → Contact (`#contact`). `NAV_LINKS` drives navbar, footer, and `useNavigation` active-section detection — keep ids in sync with rendered sections. Selected sector state lives in `HomePage.tsx`.
+**Section order (mirrors `HomePage.tsx`):** Hero (`#top`, sector index + "worked with" strip) → Sectors (`#sectors`) → Services (`#services`) → Programs (`#programs`) → Work (`#work`, + `#voices`) → Approach → FAQ (`#faq`) → FieldNotes (`#notes`) → Contact (`#contact`). `NAV_LINKS` drives navbar, footer, and `useNavigation` active-section detection — keep ids in sync with rendered sections. Selected sector state lives in `HomePage.tsx`.
 
 ## Configuration
 
@@ -74,7 +74,7 @@ npm run clean    # rm -rf dist
 2. **Sector claims must be real.** `SECTORS[].proof` and `CLIENTS` list only real engagements — don't invent client names.
 3. **No i18n.** Bilingual (Nepali) deliberately omitted — English only.
 4. **MediaSlot fallback:** every photo/video slot renders a paper-toned placeholder with the expected path as a caption when the file is absent. Add files under `public/` and the placeholders disappear automatically. Do NOT hardcode fallback logic per section.
-5. **Hero media:** hero shows the photo at `HERO_MEDIA.poster` (a real event photo) until `/videos/hero.mp4` exists. To switch to video, drop the file in `public/videos/` and set `HERO_MEDIA.videoActive = true` in `src/data.ts`.
+5. **Hero media:** hero shows the photo at `HERO_MEDIA.poster` (`/images/field-notes/ai-prompts-for-managers/junior-mobile-view.jpg`) as an eager LCP image until the user clicks `"Watch 12s overview"` (`HERO_MEDIA.video` at `/videos/campaign/executive-ai-brief.mp4`, `videoPoster` at `/videos/campaign/executive-ai-brief-poster.jpg`, `videoActive: false` by default).
 6. **`scroll-padding-top: 4.5rem`** on `html` keeps anchored sections clear of the fixed navbar.
 7. **Programs:** `TRAINING_PROGRAMS` entries with `featured: true` render as large syllabus cards; each has its own `waText` for the WhatsApp CTA.
 
@@ -90,13 +90,15 @@ npm run clean    # rm -rf dist
 
 Drop photos into `public/images/events/<event>/` and update `imagePaths` in `EVENTS` (first path is the wide lead photo) (`src/data.ts`). Missing files auto-show placeholders — the site never breaks on missing images.
 
-| Folder | Event | Photos |
-|--------|-------|--------|
+| Folder | Event / Type | Files |
+|--------|--------------|-------|
 | `public/images/events/prakriti-resource-center/` | **Prakriti Resource Center** | `training-front-right.jpeg`, `teaching-trainer-and-trainee.jpeg`, `trainees-reading-board.jpeg`, `trainee-asking-question.jpeg` |
-| `public/images/events/ime-group/` | **IME Group** | `group-image.png`, `session.jpg`, `certification.jpg`, `training-back-view.png` |
-| `public/videos/hero.mp4` | Hero background video | — (hero currently shows `HERO_MEDIA.poster` image until a video exists) |
+| `public/images/events/ime-group/` | **IME Group** | `group-image.jpg`, `session.jpg`, `certification.jpg`, `training-back-view.jpg`, `certification-female-participants.jpg` |
+| `public/images/events/nist-higher-education/` | **NIST Higher Education Faculty** | `group-photo.jpeg`, `session.jpeg`, `session-board.jpeg`, `college-leadership.jpeg`, `certificates/*.jpeg` |
+| `public/videos/feedback/` | **Participant feedback clips** | `prc-feedback.mp4`, `prc-participant-1..4.mp4`, `dr-nava-raj-heka.mp4`, `dr-deelip-raj-pandey.mp4`, `dr-sudeep-kc.mp4`, `nitesh-kumar-patel.mp4` (+ `*-poster.jpg`) |
+| `public/videos/campaign/` & `public/images/campaign/` | **Program & campaign media** | `ai-for-managers-intro.mp4`, `executive-ai-brief.mp4`, `leadership-ai-clip.mp4`, `natds-overview-vertical.mp4` (+ `*-poster.jpg`); `ai-for-managers-card.jpg`, `ai-for-managers-banner.jpg` |
 
-Hero poster (image shown until a video drops in): `/images/events/prakriti-resource-center/trainer-back-right.jpeg`. Set `HERO_MEDIA.videoActive = true` in `src/data.ts` once a real `hero.mp4` exists.
+Hero poster (default eager LCP image): `/images/field-notes/ai-prompts-for-managers/junior-mobile-view.jpg` (`HERO_MEDIA.videoActive = false` by default; optional `"Watch 12s overview"` button loads `/videos/campaign/executive-ai-brief.mp4`).
 
 **Add a new event:** copy an `EVENTS` block in `src/data.ts`, create the folder under `public/images/events/`, adjust `src/components/sections/Work.tsx` if you want a different layout.
 

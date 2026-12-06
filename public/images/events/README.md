@@ -8,7 +8,7 @@ Drop event photos into these folders. Then update the matching `imagePaths` in
 - `prakriti-resource-center/` → Event: **Prakriti Resource Center**
   - referenced as `/images/events/prakriti-resource-center/<name>`
 - `ime-group/` → Event: **IME Group**
-  - referenced as `/images/events/ime-group/<name>`
+  - compressed `.jpg` files (`group-image.jpg`, `session.jpg`, `certification.jpg`, `training-back-view.jpg`, `certification-female-participants.jpg`) referenced as `/images/events/ime-group/<name>`
 - `nist-higher-education/` → Event: **NIST Higher Education Faculty** (album on `/gallery/`)
   - referenced as `/images/events/nist-higher-education/<name>`
 
