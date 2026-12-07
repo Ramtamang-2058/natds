@@ -184,7 +184,10 @@ export function GalleryPage() {
     <div className="min-h-screen bg-snow text-ink">
       <header className="border-b border-line">
         <nav aria-label="Main" className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6 lg:px-8">
-          <a href="/" className="display-sm inline-flex min-h-[44px] items-center text-xl">{BRAND.name}</a>
+          <a href="/" className="inline-flex min-h-[44px] items-center gap-2.5" aria-label={`${BRAND.name} home`}>
+            <img src="/brand/emblem.webp" alt="" width={36} height={36} className="h-9 w-9" />
+            <span className="display-sm text-xl">{BRAND.name}</span>
+          </a>
           <div className="flex flex-wrap items-center gap-6">
             <a href="/#work" className="link inline-flex min-h-[44px] items-center">Recent work</a>
             <a href="/field-notes/" className="link inline-flex min-h-[44px] items-center">Field notes</a>
