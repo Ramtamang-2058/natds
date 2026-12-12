@@ -7,6 +7,7 @@ import {EVENTS} from "@/data";
 const FRAMES = EVENTS.flatMap((event) =>
   event.imagePaths.map((src, index) => ({
     src,
+    eventId: event.id,
     event: event.title,
     sector: event.sector,
     alt: `${event.title}, training photograph ${index + 1}`,
@@ -14,48 +15,65 @@ const FRAMES = EVENTS.flatMap((event) =>
   }))
 );
 
-export function Filmstrip() {
+export function Filmstrip({
+  onPreview,
+  forcePaused = false,
+}: {
+  onPreview?: (eventId: string, src: string) => void;
+  forcePaused?: boolean;
+}) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const sequenceRef = useRef<HTMLDivElement | null>(null);
   const pauseUntil = useRef(0);
   const dragState = useRef({active: false, startX: 0, startScrollLeft: 0});
   const [paused, setPaused] = useState(false);
+  const isPaused = paused || forcePaused;
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const viewport = viewportRef.current;
     const sequence = sequenceRef.current;
-    if (!viewport || !sequence || paused || prefersReducedMotion) return;
+    if (!viewport || !sequence || isPaused || prefersReducedMotion) return;
 
-    let frame = 0;
-    let previousTime = 0;
-    const speed = 34;
     const loopWidth = () => {
       const track = sequence.parentElement;
       const gap = track ? Number.parseFloat(window.getComputedStyle(track).columnGap) || 0 : 0;
       return sequence.getBoundingClientRect().width + gap;
     };
+    const frame = viewport.querySelector<HTMLElement>(".film-frame");
+    const sequenceGap = Number.parseFloat(window.getComputedStyle(sequence).columnGap) || 0;
+    const step = (frame?.offsetWidth ?? 260) + sequenceGap;
+    let wrapTimeout = 0;
 
-    const advance = (time: number) => {
-      if (previousTime === 0) previousTime = time;
-      const elapsed = Math.min(time - previousTime, 48);
-      previousTime = time;
+    const interval = window.setInterval(() => {
+      if (
+        document.visibilityState === "hidden" ||
+        Date.now() < pauseUntil.current ||
+        viewport.matches(":focus-within")
+      ) return;
 
-      const userPaused = Date.now() < pauseUntil.current;
-      const hoveredOrFocused = viewport.matches(":hover, :focus-within");
-      if (!userPaused && !hoveredOrFocused) {
-        viewport.scrollLeft += speed * elapsed / 1000;
-        const boundary = loopWidth();
-        if (boundary > 0 && viewport.scrollLeft >= boundary) {
-          viewport.scrollLeft -= boundary;
-        }
+      const boundary = loopWidth();
+      if (boundary <= 0) return;
+      if (viewport.scrollLeft >= boundary - 1) {
+        viewport.scrollLeft -= boundary;
+        return;
       }
-      frame = window.requestAnimationFrame(advance);
-    };
 
-    frame = window.requestAnimationFrame(advance);
-    return () => window.cancelAnimationFrame(frame);
-  }, [paused, prefersReducedMotion]);
+      const target = Math.min(viewport.scrollLeft + step, boundary);
+      viewport.scrollTo({left: target, behavior: "smooth"});
+      if (target >= boundary) {
+        window.clearTimeout(wrapTimeout);
+        wrapTimeout = window.setTimeout(() => {
+          if (viewport.scrollLeft >= boundary - 1) viewport.scrollLeft -= boundary;
+        }, 700);
+      }
+    }, 4600);
+
+    return () => {
+      window.clearInterval(interval);
+      window.clearTimeout(wrapTimeout);
+    };
+  }, [isPaused, prefersReducedMotion]);
 
   const move = (direction: -1 | 1) => {
     const viewport = viewportRef.current;
@@ -102,13 +120,29 @@ export function Filmstrip() {
       aria-label={duplicate ? undefined : "Training photo frames"}
     >
       {FRAMES.map((frame) => (
-        <figure key={`${duplicate ? "loop-" : ""}${frame.id}`} role={duplicate ? undefined : "listitem"} className="film-frame relative m-0 w-[15rem] shrink-0 sm:w-[17rem]">
-          <MediaSlot
-            src={frame.src}
-            alt={frame.alt}
-            placeholderLabel={`${frame.id}/…`}
-            className="photo-filter aspect-[4/3] w-full rounded-[2px]"
-          />
+      <figure key={`${duplicate ? "loop-" : ""}${frame.id}`} role={duplicate ? undefined : "listitem"} className="film-frame relative m-0 w-[15rem] shrink-0 sm:w-[17rem]">
+          {onPreview && !duplicate ? (
+            <button
+              type="button"
+              onClick={() => onPreview(frame.eventId, frame.src)}
+              aria-label={`Open larger photo: ${frame.alt}`}
+              className="block w-full overflow-hidden rounded-[2px] focus-visible:outline-offset-4"
+            >
+              <MediaSlot
+                src={frame.src}
+                alt={frame.alt}
+                placeholderLabel={`${frame.id}/…`}
+                className="photo-filter aspect-[4/3] w-full rounded-[2px]"
+              />
+            </button>
+          ) : (
+            <MediaSlot
+              src={frame.src}
+              alt={frame.alt}
+              placeholderLabel={`${frame.id}/…`}
+              className="photo-filter aspect-[4/3] w-full rounded-[2px]"
+            />
+          )}
           <figcaption className="mt-2 grid gap-0.5 truncate">
             <span className="truncate text-[0.82rem] font-semibold text-snow">{frame.event}</span>
             <span className="label !text-glacier">{frame.sector}</span>
@@ -119,7 +153,7 @@ export function Filmstrip() {
   );
 
   return (
-    <section aria-label="Training photographs" className="mt-10 overflow-hidden rounded-[4px] bg-night py-5 sm:py-6">
+    <section aria-label="Training photographs" className="mt-10 overflow-hidden border-y border-line-dark py-5 sm:py-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
         <p className="label !text-glacier">From recent training rooms</p>
         <div className="flex items-center gap-2">
@@ -134,15 +168,15 @@ export function Filmstrip() {
           <button
             type="button"
             onClick={() => setPaused((value) => !value)}
-            aria-label={paused ? "Resume automatic filmstrip scroll" : "Pause automatic filmstrip scroll"}
-            aria-pressed={paused}
+            aria-label={isPaused ? "Resume automatic filmstrip scroll" : "Pause automatic filmstrip scroll"}
+            aria-pressed={isPaused}
             disabled={Boolean(prefersReducedMotion)}
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] border border-line-dark px-3 text-[0.82rem] font-semibold text-snow transition-colors hover:border-glacier hover:text-glacier disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {paused || prefersReducedMotion
+            {isPaused || prefersReducedMotion
               ? <Play className="h-4 w-4" aria-hidden="true" />
               : <Pause className="h-4 w-4" aria-hidden="true" />}
-            {prefersReducedMotion ? "Motion reduced" : paused ? "Play" : "Pause"}
+            {prefersReducedMotion ? "Motion reduced" : isPaused ? "Play" : "Pause"}
           </button>
           <button
             type="button"
@@ -173,7 +207,7 @@ export function Filmstrip() {
         </div>
       </div>
       <p className="mt-3 px-4 text-[0.76rem] text-glacier/80 sm:px-6">
-        Scroll or use the arrows to browse. Auto-scroll pauses when you point to or focus the strip.
+        Drag or scroll through the roll, or use the arrows to move one frame at a time.
       </p>
     </section>
   );

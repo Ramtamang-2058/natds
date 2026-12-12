@@ -232,6 +232,13 @@ body::before {
 .film-frame::before { top: 5px; }
 .film-frame::after { bottom: 4px; }
 
+/* A single low, rightward shadow separates each photograph from its wash. */
+.gallery-photo {
+  background: var(--color-surface);
+  box-shadow: 18px 18px 32px -28px rgba(23, 50, 56, 0.82);
+}
+.gallery-photo-cue { pointer-events: none; }
+
 /* Gallery motion stays tied to browsing and open states. */
 .photo-filter { transition: filter 0.35s ease, transform 0.35s ease; }
 .photo-filter:hover { filter: saturate(1.04) contrast(1.03); }
