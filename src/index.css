@@ -1,36 +1,36 @@
 @import "tailwindcss";
 
 /*
-  NATDS — "Headwater" design system
-  Cool snow-white ground, deep river-indigo ink, one rhododendron-crimson accent.
-  One typeface (Archivo) used across its width axis: expanded for display,
-  normal for reading, semi-condensed for labels.
+  NATDS — "Living watershed" design system
+  Mineral paper, monsoon-pine ink and a clear river-teal, with rhododendron
+  reserved for the most important action. Manrope carries the whole system.
 */
 @theme {
-  --font-sans: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   /* ── Ground ── */
-  --color-snow:    #F4F5F2;
-  --color-mist:    #E7EBE8;
+  --color-snow:    #F5F7F3;
+  --color-mist:    #E5ECE8;
   --color-surface: #FFFFFF;
 
   /* ── Ink (river indigo) ── */
-  --color-ink:     #0E1A2B;
-  --color-ink-2:   #45505F;
-  --color-ink-3:   #7A8391;
+  --color-ink:     #173238;
+  --color-ink-2:   #4B6263;
+  --color-ink-3:   #718383;
+  --color-river:   #216B68;
 
   /* ── Lines ── */
-  --color-line:    #D3D9D6;
-  --color-line-dark: #26354A;
+  --color-line:    #D1DCD7;
+  --color-line-dark: #2C494C;
 
   /* ── Accent (rhododendron — lali gurans) ── */
-  --color-crimson:      #C0192C;
-  --color-crimson-deep: #9A1122;
+  --color-crimson:      #B64232;
+  --color-crimson-deep: #8F3027;
 
   /* ── On-dark ── */
-  --color-glacier: #A9C9CF;
-  --color-night:   #0E1A2B;
-  --color-night-2: #15243A;
+  --color-glacier: #B8D4CF;
+  --color-night:   #173238;
+  --color-night-2: #204247;
 }
 
 /* ────────────────────────────────────── */
@@ -43,9 +43,9 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-variation-settings: "wdth" 100;
-  background-color: #F4F5F2;
-  color: #0E1A2B;
+  font-optical-sizing: auto;
+  background-color: #F5F7F3;
+  color: #173238;
   margin: 0;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -58,17 +58,17 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.03;
-  background-image: radial-gradient(#0E1A2B 0.5px, transparent 0.5px);
-  background-size: 4px 4px;
+  opacity: 0.018;
+  background-image: radial-gradient(#173238 0.5px, transparent 0.5px);
+  background-size: 5px 5px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-::selection { background: #C0192C; color: #FFFFFF; }
+::selection { background: #B64232; color: #FFFFFF; }
 
 :focus-visible {
-  outline: 2px solid #C0192C;
+  outline: 2px solid #B64232;
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -78,14 +78,14 @@ body::before {
   top: -100%;
   left: 1rem;
   z-index: 100;
-  background: #0E1A2B;
-  color: #F4F5F2;
+  background: #173238;
+  color: #F5F7F3;
   padding: 0.75rem 1.25rem;
   border-radius: 3px;
   font-weight: 600;
   font-size: 0.92rem;
   text-decoration: none;
-  border: 2px solid #C0192C;
+  border: 2px solid #B64232;
 }
 .skip-link:focus {
   top: 1rem;
@@ -99,37 +99,32 @@ body::before {
 /*  Primitives                            */
 /* ────────────────────────────────────── */
 @layer utilities {
-  /* Expanded display type — the voice of the site */
+  /* Compact, confident headings and quieter utility labels */
   .display {
-    font-variation-settings: "wdth" 118;
-    font-weight: 760;
-    letter-spacing: -0.025em;
+    font-weight: 800;
+    letter-spacing: -0.055em;
     line-height: 0.98;
   }
   .display-md {
-    font-variation-settings: "wdth" 112;
-    font-weight: 700;
-    letter-spacing: -0.018em;
+    font-weight: 750;
+    letter-spacing: -0.04em;
     line-height: 1.05;
   }
   .display-sm {
-    font-variation-settings: "wdth" 108;
-    font-weight: 650;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    letter-spacing: -0.025em;
     line-height: 1.15;
   }
 
-  /* Semi-condensed label — sentence case, never all caps */
+  /* Utility labels stay calm and readable, always in sentence case */
   .label {
-    font-variation-settings: "wdth" 82;
     font-weight: 600;
     font-size: 0.86rem;
-    letter-spacing: 0.005em;
+    letter-spacing: 0.01em;
     color: var(--color-ink-3);
   }
 
   .num {
-    font-variation-settings: "wdth" 125;
     font-weight: 800;
     font-feature-settings: "tnum" 1;
   }
@@ -157,14 +152,14 @@ body::before {
     transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     cursor: pointer;
   }
-  .btn-primary { background: #C0192C; color: #FFFFFF; }
-  .btn-primary:hover { background: #9A1122; }
-  .btn-ink { background: #0E1A2B; color: #F4F5F2; }
-  .btn-ink:hover { background: #26354A; }
-  .btn-outline { border: 1.5px solid #0E1A2B; color: #0E1A2B; padding: calc(0.85rem - 1.5px) calc(1.35rem - 1.5px); }
-  .btn-outline:hover { background: #0E1A2B; color: #F4F5F2; }
-  .btn-outline-light { border: 1.5px solid rgba(244, 245, 242, 0.5); color: #F4F5F2; padding: calc(0.85rem - 1.5px) calc(1.35rem - 1.5px); }
-  .btn-outline-light:hover { border-color: #F4F5F2; background: rgba(244, 245, 242, 0.08); }
+  .btn-primary { background: #B64232; color: #FFFFFF; }
+  .btn-primary:hover { background: #8F3027; }
+  .btn-ink { background: #173238; color: #F5F7F3; }
+  .btn-ink:hover { background: #2C494C; }
+  .btn-outline { border: 1.5px solid #173238; color: #173238; padding: calc(0.85rem - 1.5px) calc(1.35rem - 1.5px); }
+  .btn-outline:hover { background: #173238; color: #F5F7F3; }
+  .btn-outline-light { border: 1.5px solid rgba(245, 247, 243, 0.5); color: #F5F7F3; padding: calc(0.85rem - 1.5px) calc(1.35rem - 1.5px); }
+  .btn-outline-light:hover { border-color: #F5F7F3; background: rgba(245, 247, 243, 0.08); }
 
   /* Text link with a drawn underline */
   .link {
@@ -175,22 +170,26 @@ body::before {
     padding-bottom: 2px;
     transition: color 0.18s ease;
   }
-  .link:hover { color: #C0192C; }
+  .link:hover { color: #B64232; }
 
 }
 
 /* River contour lines behind the hero (decorative SVG) */
 .contours path {
   fill: none;
-  stroke: #0E1A2B;
+  stroke: #216B68;
   stroke-width: 1;
-  opacity: 0.09;
+  opacity: 0.14;
 }
 
 .nav-solid {
-  background: rgba(244, 245, 242, 0.94);
+  background: rgba(245, 247, 243, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+
+.hero-watershed {
+  background-image: radial-gradient(ellipse at 83% 22%, rgba(33, 107, 104, 0.09), transparent 34%);
 }
 
 /* ── Hero load sequence (CSS, so content never depends on JS timing) ── */

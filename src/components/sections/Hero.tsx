@@ -7,7 +7,7 @@ interface HeroProps {
   onPickSector: (id: string) => void;
 }
 
-const HEADLINE = ["Practical AI", "for the teams", "that keep Nepal", "running."];
+const HEADLINE = ["Practical AI for", "the work that", "keeps Nepal moving."];
 
 /** River-contour lines: gently offset curves, drawn once. */
 function Contours() {
@@ -62,12 +62,13 @@ export function Hero({onPickSector}: HeroProps) {
   }, [videoOpen]);
 
   return (
-    <section id="top" className="relative overflow-hidden bg-snow pt-[4.25rem]">
+    <section id="top" className="hero-watershed relative overflow-hidden bg-snow pt-[4.25rem]">
       <Contours />
 
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 pb-14 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-20 lg:pt-20">
         <div className="lg:col-span-7">
-          <h1 className="display text-[2.65rem] text-ink sm:text-[4rem] lg:text-[4.5rem] xl:text-[5rem]">
+          <p className="label mb-5 text-river">AI training and workflow automation in Nepal</p>
+          <h1 className="display max-w-[13ch] text-[2.65rem] text-ink sm:text-[4rem] lg:text-[4.5rem] xl:text-[5rem]">
             {HEADLINE.map((line, i) => (
               <span key={line} className="block overflow-hidden pb-[0.06em]">
                 <span className="rise block" style={{"--d": `${0.08 * i}s`} as React.CSSProperties}>
@@ -79,9 +80,9 @@ export function Hero({onPickSector}: HeroProps) {
 
           <div className="fade-in" style={{"--d": "0.45s"} as React.CSSProperties}>
             <p className="measure mt-8 text-[1.1rem] leading-[1.6] text-ink-2 sm:text-[1.2rem]">
-              From hydropower suppliers to banks, NGOs and research labs, NATDS
-              trains your people and builds the automations that take hours off
-              their week. Based in Kathmandu, working across Nepal.
+              NATDS trains teams and builds practical AI automations for
+              organisations across Nepal. Start with your real reports,
+              decisions and repeat tasks. Based in Kathmandu; working nationwide.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a
@@ -161,7 +162,7 @@ export function Hero({onPickSector}: HeroProps) {
             />
           )}
           <figcaption className="label mt-3">
-            AI that fits into your Tuesday, not your TED Talk
+            Practical AI, built around the work your team already does
           </figcaption>
         </figure>
       </div>

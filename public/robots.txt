@@ -2,4 +2,18 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
+# ChatGPT search visibility. Search and model-training crawlers are separate.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+
+# Keep search visibility while opting out of OpenAI foundation-model training.
+User-agent: GPTBot
+Disallow: /
+
+# Bing and Copilot use the normal indexable site content.
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+
 Sitemap: https://natds.safalai.com.np/sitemap.xml
