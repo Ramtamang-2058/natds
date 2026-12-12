@@ -108,6 +108,8 @@ export interface EventItem {
   date?: string;
   /** Optional organisation logo shown beside the album title. */
   logo?: string;
+  /** Set when the logo is a dark-background lockup and needs a night plate. */
+  logoDark?: boolean;
   imagePaths: string[];
   /** Optional clips rendered under the album photos. */
   videoPaths?: string[];

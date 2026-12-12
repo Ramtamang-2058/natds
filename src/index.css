@@ -212,7 +212,27 @@ body::before {
 /* ── Gallery photography: one consistent, subtle treatment ── */
 .photo-filter { filter: saturate(0.96) contrast(1.02); }
 
-/* Gallery motion — hover + open states only, no scroll reveals */
+/* Negative-edge frames make the gallery's moving photo roll feel tactile. */
+.film-frame {
+  padding: 17px 10px 12px;
+  background: #204247;
+}
+.film-frame::before,
+.film-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 10px;
+  right: 10px;
+  height: 6px;
+  background-image: radial-gradient(ellipse, rgba(184, 212, 207, 0.9) 2.4px, transparent 2.8px);
+  background-repeat: repeat-x;
+  background-size: 20px 6px;
+}
+.film-frame::before { top: 5px; }
+.film-frame::after { bottom: 4px; }
+
+/* Gallery motion stays tied to browsing and open states. */
 .photo-filter { transition: filter 0.35s ease, transform 0.35s ease; }
 .photo-filter:hover { filter: saturate(1.04) contrast(1.03); }
 details[open] .cert-extra { animation: cert-reveal 0.35s ease both; }

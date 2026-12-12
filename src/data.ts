@@ -384,6 +384,7 @@ export const EVENTS: EventItem[] = [
     title: "IME Group",
     sector: "Banking & finance",
     location: "Corporate AI upskilling, Kathmandu",
+    logo: "/images/events/ime-group/logo.svg",
     note: "An intensive AI and digital skills program for the IME Group team: interactive sessions, hands-on practice on real work tasks, and certification for every participant.",
     imagePaths: [
       "/images/events/ime-group/group-image.jpg",
@@ -400,6 +401,7 @@ export const EVENTS: EventItem[] = [
     title: "Prakriti Resource Center",
     sector: "NGOs & development",
     location: "On-site team training",
+    logo: "/images/events/prakriti-resource-center/logo.png",
     note: "AI and digital skills training at the Prakriti Resource Center office: guided sessions, hands-on practice and group problem-solving around the team's own reports.",
     imagePaths: [
       "/images/events/prakriti-resource-center/training-front-right.jpeg",
@@ -476,6 +478,8 @@ export const EVENTS: EventItem[] = [
     sector: "Research & academia",
     location: "AI for Researchers, Kathmandu",
     date: "December 2026",
+    logo: "/images/events/nist-higher-education/logo.png",
+    logoDark: true,
     note: "An AI for Researchers program for NIST higher-education faculty: literature discovery, source verification, qualitative analysis and citation-aware academic writing, applied to the participants' own research. Leadership present: Dr. Madhav Prasad Baral (Chairman), Dr. Nava Raj Heka (Campus Chief), Dr. Deelip Raj Pandey (Academic In-charge).",
     imagePaths: [
       "/images/events/nist-higher-education/group-photo.jpeg",

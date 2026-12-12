@@ -1,4 +1,5 @@
 import {MediaSlot} from "@/components/media/MediaSlot";
+import {Filmstrip} from "@/components/sections/Filmstrip";
 import {BRAND, EVENTS, waLink} from "@/data";
 import type {EventItem} from "@/types";
 
@@ -101,7 +102,11 @@ function Album({event, index}: {event: EventItem; index: number}) {
                 alt={`${event.title} logo`}
                 loading="lazy"
                 decoding="async"
-                className="h-10 w-auto"
+                className={
+                  event.logoDark
+                    ? "h-10 w-auto rounded-[3px] bg-night p-0.5"
+                    : "h-10 w-auto"
+                }
               />
             )}
             <p className="label text-crimson">
@@ -203,6 +208,8 @@ export function GalleryPage() {
           Every engagement gets its own album: the sessions, the hands-on work and the people in the room.
           Organisations and training programmes are listed by name — participant emails are never published.
         </p>
+
+        <Filmstrip />
 
         <nav aria-label="Albums" className="mt-10 flex flex-wrap gap-2">
           {EVENTS.map((event) => (
