@@ -76,7 +76,7 @@ export function Contact() {
   };
 
   const field =
-    "mt-2 w-full rounded-[3px] border border-line-dark bg-night-2 px-3.5 py-3 text-[1rem] text-snow placeholder:text-ink-3 outline-none transition-colors focus:border-glacier";
+    "mt-2 w-full rounded-[3px] border border-line-dark bg-night-2 px-3.5 py-3 text-[1rem] text-snow placeholder:text-[#9BB9B4] outline-none transition-colors focus:border-glacier";
 
   return (
     <section id="contact" className="bg-night py-20 text-snow lg:py-28">

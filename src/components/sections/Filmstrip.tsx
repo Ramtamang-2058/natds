@@ -107,8 +107,11 @@ export function Filmstrip({
     noteInteraction();
   };
 
-  const endDrag = () => {
+  const endDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     dragState.current.active = false;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
   };
 
   const renderFrames = (duplicate = false) => (
@@ -161,7 +164,7 @@ export function Filmstrip({
             type="button"
             onClick={() => move(-1)}
             aria-label="Scroll filmstrip backward"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-line-dark text-snow transition-colors hover:border-glacier hover:text-glacier"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-line-dark text-snow transition-[color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-glacier hover:text-glacier active:scale-[0.96]"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -171,7 +174,7 @@ export function Filmstrip({
             aria-label={isPaused ? "Resume automatic filmstrip scroll" : "Pause automatic filmstrip scroll"}
             aria-pressed={isPaused}
             disabled={Boolean(prefersReducedMotion)}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] border border-line-dark px-3 text-[0.82rem] font-semibold text-snow transition-colors hover:border-glacier hover:text-glacier disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] border border-line-dark px-3 text-[0.82rem] font-semibold text-snow transition-[color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-glacier hover:text-glacier active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isPaused || prefersReducedMotion
               ? <Play className="h-4 w-4" aria-hidden="true" />
@@ -182,7 +185,7 @@ export function Filmstrip({
             type="button"
             onClick={() => move(1)}
             aria-label="Scroll filmstrip forward"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-line-dark text-snow transition-colors hover:border-glacier hover:text-glacier"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-line-dark text-snow transition-[color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-glacier hover:text-glacier active:scale-[0.96]"
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -190,7 +193,7 @@ export function Filmstrip({
       </div>
       <div
         ref={viewportRef}
-        className="filmstrip-viewport no-scrollbar cursor-grab overflow-x-auto overscroll-x-contain px-4 active:cursor-grabbing sm:px-6"
+        className="filmstrip-viewport no-scrollbar touch-pan-y cursor-grab overflow-x-auto overscroll-x-contain px-4 active:cursor-grabbing sm:px-6"
         role="region"
         aria-label="Looping filmstrip of recent training photographs"
         onWheel={noteInteraction}
@@ -206,7 +209,7 @@ export function Filmstrip({
           {renderFrames(true)}
         </div>
       </div>
-      <p className="mt-3 px-4 text-[0.76rem] text-glacier/80 sm:px-6">
+      <p className="mt-3 px-4 text-[0.76rem] text-glacier sm:px-6">
         Drag or scroll through the roll, or use the arrows to move one frame at a time.
       </p>
     </section>

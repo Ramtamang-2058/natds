@@ -21,18 +21,21 @@
 <link rel="icon" href="/favicon.png">
 <style>
 :root{
-  --snow:#F4F5F2;--surface:#FFFFFF;--ink:#0E1A2B;--ink-2:#45505F;--ink-3:#7A8391;
+  --snow:#F4F5F2;--surface:#FFFFFF;--ink:#0E1A2B;--ink-2:#45505F;--ink-3:#596574;
   --line:#D3D9D6;--crimson:#C0192C;--crimson-deep:#9A1122;
   --green:#146B3A;--green-bg:#E7F3EC;--red:#9A1122;--red-bg:#FBEAEC;
   box-sizing:border-box;
 }
 *,*::before,*::after{box-sizing:inherit}
+html{-webkit-tap-highlight-color:transparent}
 body{
   margin:0;background:var(--snow);color:var(--ink);
   font-family:Archivo,Arial,sans-serif;font-size:16px;line-height:1.55;
-  -webkit-font-smoothing:antialiased;min-height:100vh;
+  -webkit-font-smoothing:antialiased;min-height:100dvh;
   display:flex;flex-direction:column;
 }
+button,a{touch-action:manipulation}
+button{user-select:none;-webkit-user-select:none}
 a{color:var(--crimson)}
 .wrap{width:100%;max-width:640px;margin:0 auto;padding:0 20px}
 header{padding:28px 0 8px}
@@ -51,12 +54,16 @@ input{
   color:var(--ink);text-transform:uppercase;
 }
 input:focus{outline:2px solid var(--crimson);outline-offset:1px;border-color:var(--crimson)}
-input::placeholder{color:#A6ADB6;text-transform:none;font-weight:500;letter-spacing:0}
+input::placeholder{color:#667280;text-transform:none;font-weight:500;letter-spacing:0}
 .btn{
   font:inherit;font-weight:700;font-size:.95rem;border:0;border-radius:3px;
   background:var(--crimson);color:#fff;padding:13px 26px;cursor:pointer;
+  transition:background-color 180ms cubic-bezier(.23,1,.32,1),transform 150ms cubic-bezier(.23,1,.32,1);
 }
-.btn:hover{background:var(--crimson-deep)}
+.btn:active:not(:disabled){transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{background:var(--crimson-deep)}
+}
 .btn:disabled{opacity:.6;cursor:default}
 .hint{font-size:.85rem;color:var(--ink-3);margin-top:12px}
 #result{margin-top:20px}

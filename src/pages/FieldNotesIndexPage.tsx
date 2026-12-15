@@ -4,9 +4,13 @@ import {BRAND, FIELD_NOTES, waLink} from "@/data";
 export function FieldNotesIndexPage() {
   return (
     <div className="min-h-screen bg-snow text-ink">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <header className="border-b border-line">
         <nav aria-label="Main" className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6 lg:px-8">
-          <a href="/" className="display-sm inline-flex min-h-[44px] items-center text-xl">{BRAND.name}</a>
+          <a href="/" className="inline-flex min-h-[44px] items-center gap-2.5" aria-label={`${BRAND.name} home`}>
+            <img src="/brand/emblem.webp" alt="" width={36} height={36} className="h-9 w-9" />
+            <span className="display-sm text-xl">{BRAND.name}</span>
+          </a>
           <div className="flex flex-wrap items-center gap-6">
             <a href="/#programs" className="link inline-flex min-h-[44px] items-center">Programs</a>
             <a href="/gallery/" className="link inline-flex min-h-[44px] items-center">Gallery</a>
@@ -15,7 +19,7 @@ export function FieldNotesIndexPage() {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:py-24">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-5xl px-4 py-16 outline-none sm:px-6 lg:py-24">
         <p className="label text-ink-3">Field notes · {FIELD_NOTES.length} articles</p>
         <h1 className="display-md mt-5 max-w-3xl text-[2.5rem] sm:text-[3.6rem]">
           Practical notes on AI in Nepali organisations.
@@ -33,7 +37,7 @@ export function FieldNotesIndexPage() {
               >
                 <span className="label sm:col-span-2 sm:pt-1.5">{note.date}</span>
                 <span className="sm:col-span-9">
-                  <span className="display-sm block text-[1.3rem] text-ink transition-colors group-hover:text-crimson sm:text-[1.5rem]">
+                  <span className="display-sm block text-[1.3rem] leading-[1.3] text-ink transition-colors group-hover:text-crimson sm:text-[1.5rem]">
                     {note.title}
                   </span>
                   <span className="mt-2 block text-[0.98rem] leading-[1.6] text-ink-2">
@@ -85,7 +89,7 @@ export function FieldNotesIndexPage() {
       </main>
 
       <footer className="border-t border-line px-4 py-8 text-center text-ink-2">
-        <a href="/">{BRAND.fullName}</a>
+        <a href="/" className="link inline-flex min-h-[44px] items-center text-ink">{BRAND.fullName}</a>
         <p className="mt-2">{BRAND.location}</p>
         <a
           className="link mt-2 inline-flex min-h-[44px] items-center"
@@ -99,3 +103,4 @@ export function FieldNotesIndexPage() {
     </div>
   );
 }
+

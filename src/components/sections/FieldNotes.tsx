@@ -1,5 +1,5 @@
-import {ArrowRight, ArrowUpRight} from "lucide-react";
-import {FIELD_NOTES} from "@/data";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { FIELD_NOTES } from "@/data";
 
 export function FieldNotes() {
   const latestNotes = FIELD_NOTES.slice(0, 4);
@@ -26,7 +26,7 @@ export function FieldNotes() {
               >
                 <span className="label sm:col-span-2 sm:pt-1.5">{note.date}</span>
                 <span className="sm:col-span-9">
-                  <span className="display-sm block text-[1.2rem] text-ink transition-colors group-hover:text-crimson sm:text-[1.4rem]">
+                  <span className="display-sm block text-[1.2rem] leading-[1.3] text-ink transition-colors group-hover:text-crimson sm:text-[1.4rem]">
                     {note.title}
                   </span>
                   <span className="mt-2 block max-w-[44rem] text-[0.92rem] leading-[1.55] text-ink-2">

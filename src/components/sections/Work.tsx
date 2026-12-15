@@ -1,7 +1,7 @@
-import {useMemo, useState} from "react";
-import {MediaSlot} from "@/components/media/MediaSlot";
-import {MomentReel} from "@/components/sections/MomentReel";
-import {CAMPAIGN_VIDEOS, EVENTS, waLink} from "@/data";
+import { useMemo, useState } from "react";
+import { MediaSlot } from "@/components/media/MediaSlot";
+import { MomentReel } from "@/components/sections/MomentReel";
+import { CAMPAIGN_VIDEOS, EVENTS, waLink } from "@/data";
 
 const WAYS = [
   {
@@ -23,11 +23,11 @@ const WAYS = [
 
 type VoiceFilter = "all" | "development" | "research" | "managers";
 
-const VOICE_FILTERS: {id: VoiceFilter; label: string}[] = [
-  {id: "all", label: "All"},
-  {id: "development", label: "NGOs & development"},
-  {id: "research", label: "Research & academia"},
-  {id: "managers", label: "Managers & leadership"},
+const VOICE_FILTERS: { id: VoiceFilter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "development", label: "NGOs & development" },
+  { id: "research", label: "Research & academia" },
+  { id: "managers", label: "Managers & leadership" },
 ];
 
 interface VoiceClip {
@@ -159,11 +159,10 @@ export function Work() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setVoiceFilter(filter.id)}
-                  className={`min-h-[44px] rounded-[3px] border px-4 py-2 text-[0.9rem] font-semibold transition-colors ${
-                    active
+                  className={`min-h-[44px] rounded-[3px] border px-4 py-2 text-[0.9rem] font-semibold transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] ${active
                       ? "border-ink bg-ink text-snow"
                       : "border-line bg-surface text-ink-2 hover:border-ink hover:text-ink"
-                  }`}
+                    }`}
                 >
                   {filter.label}
                 </button>
@@ -225,10 +224,10 @@ export function Work() {
                   >
                     <span className="num pt-1 text-[0.9rem] text-ink-3">0{i + 1}</span>
                     <div>
-                      <p className="display-sm text-[1.5rem] text-ink sm:text-[1.8rem]">{way.title}</p>
+                      <h4 className="display-sm text-[1.5rem] text-ink sm:text-[1.8rem]">{way.title}</h4>
                       <p className="mt-2 max-w-lg text-[0.95rem] leading-[1.6] text-ink-2">{way.body}</p>
                     </div>
-                    <span aria-hidden="true" className="pt-2 text-ink-3 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none">
+                    <span aria-hidden="true" className="pt-2 text-ink-3 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none">
                       ↗
                     </span>
                   </a>

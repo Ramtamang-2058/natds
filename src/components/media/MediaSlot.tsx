@@ -1,6 +1,6 @@
-import {Play} from "lucide-react";
-import {useState} from "react";
-import type {MediaSlotProps} from "@/types";
+import { Play } from "lucide-react";
+import { useState } from "react";
+import type { MediaSlotProps } from "@/types";
 
 export interface ExtendedMediaSlotProps extends MediaSlotProps {
   priority?: boolean;
@@ -79,7 +79,7 @@ export function MediaSlot(props: ExtendedMediaSlotProps) {
               aria-label={`Play video: ${title || alt || "clip"}`}
               className="group absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center focus-visible:outline-offset-[-4px]"
             >
-              <span className="flex h-13 w-13 items-center justify-center rounded-full border border-snow/80 bg-night/80 text-snow transition-transform duration-200 group-hover:scale-105 group-hover:bg-crimson group-hover:border-crimson">
+              <span className="flex h-13 w-13 items-center justify-center rounded-full border border-snow/80 bg-night/80 text-snow transition-[transform,background-color,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105 group-hover:border-crimson group-hover:bg-crimson group-active:scale-95">
                 <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
               </span>
               {duration && (

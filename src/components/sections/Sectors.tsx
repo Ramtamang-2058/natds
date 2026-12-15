@@ -1,8 +1,8 @@
-import {AnimatePresence, motion, useReducedMotion} from "motion/react";
-import {useRef} from "react";
-import {MediaSlot} from "@/components/media/MediaSlot";
-import {EVENTS, SECTORS, waLink} from "@/data";
-import type {FeedbackItem} from "@/types";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { MediaSlot } from "@/components/media/MediaSlot";
+import { EVENTS, SECTORS, waLink } from "@/data";
+import type { FeedbackItem } from "@/types";
 
 interface SectorsProps {
   activeId: string;
@@ -17,7 +17,7 @@ function getSectorClip(sectorId: string): FeedbackItem | undefined {
   return undefined;
 }
 
-export function Sectors({activeId, onChange}: SectorsProps) {
+export function Sectors({ activeId, onChange }: SectorsProps) {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const reduceMotion = useReducedMotion();
   const index = Math.max(0, SECTORS.findIndex((s) => s.id === activeId));
@@ -25,7 +25,7 @@ export function Sectors({activeId, onChange}: SectorsProps) {
   const clip = getSectorClip(sector.id);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    const keys: Record<string, number> = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1};
+    const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
     if (!(e.key in keys)) return;
     e.preventDefault();
     const next = (index + keys[e.key] + SECTORS.length) % SECTORS.length;
@@ -66,19 +66,19 @@ export function Sectors({activeId, onChange}: SectorsProps) {
                   aria-controls="sector-panel"
                   tabIndex={active ? 0 : -1}
                   onClick={() => onChange(s.id)}
-                  className={`relative min-h-[44px] shrink-0 rounded-[3px] border px-4 py-3 text-left transition-colors lg:rounded-none lg:border-0 lg:border-t lg:px-0 lg:py-5 lg:pl-6 ${
-                    active
+                  className={`relative min-h-[44px] shrink-0 rounded-[3px] border px-4 py-3 text-left transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] lg:rounded-none lg:border-0 lg:border-t lg:px-0 lg:py-5 lg:pl-6 ${active
                       ? "border-snow bg-snow text-ink lg:border-line-dark lg:bg-transparent lg:text-snow"
                       : "border-line-dark text-glacier hover:text-snow"
-                  }`}
+                    }`}
                 >
                   {active && (
                     <motion.span
                       layoutId={reduceMotion ? undefined : "sector-bar"}
+                      transition={{ type: "spring", duration: 0.35, bounce: 0.12 }}
                       className="absolute inset-y-0 left-0 hidden w-[3px] bg-crimson lg:block"
                     />
                   )}
-                  <span className="display-sm whitespace-nowrap text-[1rem] lg:text-[1.4rem]">{s.name}</span>
+                  <span className="display-sm whitespace-nowrap text-[1rem] leading-[1.3] lg:text-[1.4rem]">{s.name}</span>
                 </button>
               );
             })}
@@ -93,10 +93,10 @@ export function Sectors({activeId, onChange}: SectorsProps) {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={sector.id}
-                initial={reduceMotion ? false : {opacity: 0, y: 10}}
-                animate={{opacity: 1, y: 0}}
-                exit={reduceMotion ? undefined : {opacity: 0, y: -6}}
-                transition={{duration: reduceMotion ? 0 : 0.25}}
+                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
+                transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.23, 1, 0.32, 1] }}
               >
                 <h3 className="display-md text-[1.8rem] text-snow sm:text-[2.3rem]">{sector.headline}</h3>
                 <p className="mt-5 max-w-[40rem] text-[1.05rem] leading-[1.65] text-glacier">{sector.summary}</p>
@@ -104,7 +104,7 @@ export function Sectors({activeId, onChange}: SectorsProps) {
                 <ul className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-[3px] bg-line-dark sm:grid-cols-2">
                   {sector.useCases.map((u) => (
                     <li key={u.title} className="bg-night-2 p-6">
-                      <p className="display-sm text-[1.08rem] text-snow">{u.title}</p>
+                      <h4 className="display-sm text-[1.08rem] leading-[1.3] text-snow">{u.title}</h4>
                       <p className="mt-2 text-[0.95rem] leading-[1.6] text-glacier">{u.detail}</p>
                     </li>
                   ))}

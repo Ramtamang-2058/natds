@@ -1,6 +1,6 @@
-import {AnimatePresence, motion, useReducedMotion} from "motion/react";
-import {useEffect, useState} from "react";
-import {MediaSlot} from "@/components/media/MediaSlot";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+import { MediaSlot } from "@/components/media/MediaSlot";
 
 const SLIDES = [
   {
@@ -68,10 +68,10 @@ export function MomentReel() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={index}
-                initial={reduceMotion ? false : {opacity: 0}}
-                animate={{opacity: 1}}
-                exit={reduceMotion ? undefined : {opacity: 0}}
-                transition={{duration: 0.45}}
+                initial={reduceMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={reduceMotion ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.26, ease: [0.23, 1, 0.32, 1] }}
                 className="h-full w-full"
               >
                 <MediaSlot
@@ -107,7 +107,7 @@ export function MomentReel() {
                 }}
                 disabled={Boolean(reduceMotion)}
                 aria-label={playing ? "Pause moments reel" : "Play moments reel"}
-                className="flex h-11 w-11 shrink-0 items-center justify-center border border-glacier/50 text-snow transition-colors hover:border-snow disabled:hidden"
+                className="flex h-11 w-11 shrink-0 items-center justify-center border border-glacier/50 text-snow transition-[color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-snow active:scale-[0.96] disabled:hidden"
               >
                 {playing ? (
                   <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden="true">
@@ -142,7 +142,7 @@ export function MomentReel() {
                 setPlaying(true);
               }}
               aria-label="Play moments reel"
-              className="absolute inset-0 m-auto flex h-14 w-14 items-center justify-center border border-snow bg-night/70 text-snow transition-colors hover:bg-night"
+              className="absolute inset-0 m-auto flex h-14 w-14 items-center justify-center border border-snow bg-night/70 text-snow transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-night active:scale-[0.96]"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
                 <path d="M8 5v14l11-7z" fill="currentColor" />

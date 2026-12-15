@@ -58,13 +58,13 @@ function PhotoButton({
       type="button"
       onClick={() => onPreview(eventId, src)}
       aria-label={`Open larger photo: ${alt}`}
-      className={`gallery-photo group relative block overflow-hidden rounded-[4px] text-left focus-visible:outline-offset-4 ${className}`}
+      className={`gallery-photo group relative block overflow-hidden rounded-[4px] text-left transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.99] focus-visible:outline-offset-4 ${className}`}
     >
       <MediaSlot
         src={src}
         alt={alt}
         placeholderLabel={`${eventId}/…`}
-        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.035] group-focus-visible:scale-[1.035] motion-reduce:transition-none"
+        className="h-full w-full object-cover transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.035] group-focus-visible:scale-[1.035] motion-reduce:transition-none"
       />
       <span aria-hidden="true" className="gallery-photo-cue absolute bottom-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-[3px] bg-night/85 text-snow opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
         <Maximize2 className="h-4 w-4" />
@@ -133,11 +133,11 @@ function PhotoViewer({
 
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-night/95 p-3 text-snow backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center overscroll-contain bg-night/95 p-3 text-snow backdrop-blur-sm sm:p-6"
       initial={reduceMotion ? false : {opacity: 0}}
       animate={{opacity: 1}}
       exit={reduceMotion ? undefined : {opacity: 0}}
-      transition={{duration: 0.18}}
+      transition={{duration: 0.18, ease: [0.23, 1, 0.32, 1]}}
       onClick={onClose}
     >
       <motion.div
@@ -146,10 +146,10 @@ function PhotoViewer({
         aria-modal="true"
         aria-label={`${photo.eventTitle} photo viewer`}
         className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-[4px] bg-night-2 shadow-2xl lg:flex-row"
-        initial={reduceMotion ? false : {y: 12, scale: 0.985}}
+        initial={reduceMotion ? false : {y: 10, scale: 0.97}}
         animate={{y: 0, scale: 1}}
-        exit={reduceMotion ? undefined : {y: 8, scale: 0.99}}
-        transition={{duration: 0.2}}
+        exit={reduceMotion ? undefined : {y: 6, scale: 0.985}}
+        transition={{duration: 0.2, ease: [0.23, 1, 0.32, 1]}}
         onClick={(event) => event.stopPropagation()}
       >
         <div className="relative flex min-h-[36vh] flex-1 items-center justify-center bg-[#091D21] p-3 sm:p-6">
@@ -158,7 +158,7 @@ function PhotoViewer({
             type="button"
             onClick={() => onChange((index - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length)}
             aria-label="Previous photo"
-            className="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-night/85 text-snow transition-colors hover:bg-crimson"
+            className="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-night/85 text-snow transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-crimson active:scale-[0.94]"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -166,7 +166,7 @@ function PhotoViewer({
             type="button"
             onClick={() => onChange((index + 1) % GALLERY_PHOTOS.length)}
             aria-label="Next photo"
-            className="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-night/85 text-snow transition-colors hover:bg-crimson"
+            className="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-night/85 text-snow transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-crimson active:scale-[0.94]"
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -180,7 +180,7 @@ function PhotoViewer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close photo viewer"
-                className="-mr-2 -mt-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] text-snow transition-colors hover:bg-night hover:text-glacier"
+                className="-mr-2 -mt-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] text-snow transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-night hover:text-glacier active:scale-[0.94]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -416,6 +416,7 @@ export function GalleryPage() {
 
   return (
     <div className="min-h-screen bg-snow text-ink">
+      <a href="#album-list" className="skip-link">Skip to training albums</a>
       <header className="border-b border-line">
         <nav aria-label="Main" className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6 lg:px-8">
           <a href="/" className="inline-flex min-h-[44px] items-center gap-2.5" aria-label={`${BRAND.name} home`}>
@@ -458,7 +459,7 @@ export function GalleryPage() {
         </div>
       </section>
 
-      <main id="album-list" className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 lg:space-y-14 lg:px-8 lg:py-16">
+      <main id="album-list" tabIndex={-1} className="mx-auto max-w-7xl space-y-10 px-4 py-10 outline-none sm:px-6 lg:space-y-14 lg:px-8 lg:py-16">
         {EVENTS.map((event, index) => (
           <Album key={event.id} event={event} index={index} onPreview={openPhoto} />
         ))}
@@ -480,7 +481,7 @@ export function GalleryPage() {
       </main>
 
       <footer className="border-t border-line px-4 py-8 text-center text-ink-2">
-        <a href="/">{BRAND.fullName}</a>
+        <a href="/" className="link inline-flex min-h-[44px] items-center text-ink">{BRAND.fullName}</a>
         <p className="mt-2">{BRAND.location}</p>
         <a
           className="link mt-2 inline-flex min-h-[44px] items-center"

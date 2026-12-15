@@ -1,6 +1,6 @@
-import {ArrowRight} from "lucide-react";
-import {MediaSlot} from "@/components/media/MediaSlot";
-import {CAMPAIGN_VIDEOS, EVENTS, TRAINING_COPY, TRAINING_PAGES, TRAINING_PROGRAMS, waLink} from "@/data";
+import { ArrowRight } from "lucide-react";
+import { MediaSlot } from "@/components/media/MediaSlot";
+import { CAMPAIGN_VIDEOS, EVENTS, TRAINING_COPY, TRAINING_PAGES, TRAINING_PROGRAMS, waLink } from "@/data";
 
 export function Programs() {
   const managersClip = CAMPAIGN_VIDEOS.find((v) => v.id === "camp-managers-intro");
@@ -38,22 +38,22 @@ export function Programs() {
             const pairedClip =
               p.id === "prog-managers" && managersClip
                 ? {
-                    src: managersClip.src,
-                    poster: managersClip.poster,
-                    aspect: managersClip.aspect,
-                    duration: managersClip.duration,
-                    heading: "Program preview",
-                    subtext: managersClip.title,
-                  }
+                  src: managersClip.src,
+                  poster: managersClip.poster,
+                  aspect: managersClip.aspect,
+                  duration: managersClip.duration,
+                  heading: "Program preview",
+                  subtext: managersClip.title,
+                }
                 : p.id === "prog-researchers" && researcherClip
                   ? {
-                      src: researcherClip.src,
-                      poster: researcherClip.poster,
-                      aspect: researcherClip.aspect ?? ("portrait" as const),
-                      duration: researcherClip.duration,
-                      heading: `${researcherClip.name} · ${researcherClip.org ?? "NIST Higher Education"}`,
-                      subtext: researcherClip.summary ?? researcherClip.role ?? "Faculty feedback",
-                    }
+                    src: researcherClip.src,
+                    poster: researcherClip.poster,
+                    aspect: researcherClip.aspect ?? ("portrait" as const),
+                    duration: researcherClip.duration,
+                    heading: `${researcherClip.name} · ${researcherClip.org ?? "NIST Higher Education"}`,
+                    subtext: researcherClip.summary ?? researcherClip.role ?? "Faculty feedback",
+                  }
                   : null;
 
             return (
@@ -81,7 +81,7 @@ export function Programs() {
                 </ol>
 
                 {pairedClip && (
-                  <div className="mt-6 flex items-center gap-4 rounded-[4px] border border-line bg-mist p-4">
+                  <div className="mt-6 flex items-center gap-4 border-t border-line pt-5">
                     <div className="w-20 shrink-0 sm:w-24">
                       <MediaSlot
                         src={pairedClip.src}

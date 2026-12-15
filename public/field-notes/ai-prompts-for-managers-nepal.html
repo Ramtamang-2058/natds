@@ -50,7 +50,9 @@
 <style>
   :root{--paper:#F4F5F2;--paper2:#E7EBE8;--ink:#0E1A2B;--ink2:#45505F;--accent:#C0192C;--line:#D3D9D6}
   *{box-sizing:border-box;margin:0}
+  html{-webkit-tap-highlight-color:transparent}
   body{background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-variation-settings:'wdth' 100;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{touch-action:manipulation}
   header{border-bottom:1px solid var(--line);padding:1.25rem 0}
   .wrap{max-width:680px;margin:0 auto;padding:0 1.5rem}
   nav a{color:var(--ink2);text-decoration:none;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
@@ -72,7 +74,7 @@
   .gallery figure{margin:0}
   .gallery-3{grid-template-columns:repeat(3,1fr)}
   .gallery-3 img{aspect-ratio:3/4;object-fit:cover}
-  .prompt-card{background:var(--paper2);border-left:4px solid var(--accent);border-radius:3px;padding:1.15rem 1.25rem;margin:1.25rem 0}
+  .prompt-card{background:var(--paper2);border:1px solid var(--line);border-radius:4px;padding:1.15rem 1.25rem;margin:1.25rem 0}
   .prompt-card p{margin:0 0 .7rem}
   .prompt-num{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:650}
   .prompt-card pre{white-space:pre-wrap;word-wrap:break-word;font-family:inherit;font-size:.95rem;line-height:1.65;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:3px;padding:.9rem 1rem;margin:.35rem 0 .8rem}

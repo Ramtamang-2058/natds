@@ -1,5 +1,5 @@
 import {Menu, X} from "lucide-react";
-import {AnimatePresence, motion} from "motion/react";
+import {AnimatePresence, motion, useReducedMotion} from "motion/react";
 import {useState} from "react";
 import {Wordmark} from "@/components/Wordmark";
 import {BRAND, NAV_LINKS, WHATSAPP_LINKS} from "@/data";
@@ -13,6 +13,7 @@ interface NavbarProps {
 export function Navbar(props: NavbarProps) {
   const {scrolled, activeSection, handleNavClick} = props;
   const [open, setOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   return (
     <header
@@ -50,7 +51,8 @@ export function Navbar(props: NavbarProps) {
                 {link.label}
                 {active && (
                   <motion.span
-                    layoutId="nav-underline"
+                    layoutId={reduceMotion ? undefined : "nav-underline"}
+                    transition={{type: "spring", duration: 0.35, bounce: 0.12}}
                     className="absolute inset-x-3.5 -bottom-0.5 h-[2px] bg-crimson"
                   />
                 )}
@@ -71,7 +73,7 @@ export function Navbar(props: NavbarProps) {
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="-mr-2 flex h-11 w-11 items-center justify-center lg:hidden"
+          className="-mr-2 flex h-11 w-11 items-center justify-center transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.95] lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
@@ -82,10 +84,10 @@ export function Navbar(props: NavbarProps) {
       <AnimatePresence>
         {open && (
           <motion.nav
-            initial={{height: 0, opacity: 0}}
+            initial={reduceMotion ? {opacity: 0} : {height: 0, opacity: 0}}
             animate={{height: "auto", opacity: 1}}
-            exit={{height: 0, opacity: 0}}
-            transition={{duration: 0.22}}
+            exit={reduceMotion ? {opacity: 0} : {height: 0, opacity: 0}}
+            transition={{duration: reduceMotion ? 0.15 : 0.24, ease: [0.23, 1, 0.32, 1]}}
             className="overflow-hidden border-t border-line lg:hidden"
             aria-label="Mobile"
           >
