@@ -301,8 +301,13 @@ export const TRAINING_PROGRAMS: TrainingProgram[] = [
     duration: "8 sessions, 2 hours each",
     format: "Kathmandu, on-site or live online",
     detailSlug: "/training/ai-for-managers-nepal/",
-    intakeNote: "Dedicated AI for Managers intake via +977 974-7887484. Share your role to discuss upcoming cohorts or team sessions.",
+    intakeNote: "Upcoming event — dedicated AI for Managers intake via +977 974-7887484. Share your role to reserve or discuss team sessions.",
     featured: true,
+    status: {
+      kind: "upcoming",
+      ne: "आगामी कार्यक्रम",
+      en: "Upcoming event",
+    },
     syllabus: [
       "Map a real week into do, delegate, automate, eliminate",
       "Build a reusable manager prompt library",
@@ -323,8 +328,13 @@ export const TRAINING_PROGRAMS: TrainingProgram[] = [
     duration: "2-week intensive",
     format: "Kathmandu, on-site or live online",
     detailSlug: "/training/ai-for-researchers-nepal/",
-    intakeNote: "Available for university faculty cohorts, research teams and thesis writers.",
+    intakeNote: "Currently happening live (7–9). Available for university faculty cohorts, research teams and thesis writers.",
     featured: true,
+    status: {
+      kind: "live",
+      ne: "हाल सञ्चालनमा · लाइभ ७–९",
+      en: "Happening live · 7–9",
+    },
     syllabus: [
       "Literature search with Google Scholar, Semantic Scholar and Elicit",
       "Deep reading and synthesis with NotebookLM, Gemini, GPT and Claude",

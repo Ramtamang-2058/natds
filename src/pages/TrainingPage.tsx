@@ -84,9 +84,28 @@ export function TrainingPage({page}: {page: TrainingPageData}) {
         ]}
       />
       <main id="main-content" tabIndex={-1} className="mx-auto max-w-4xl px-4 py-14 outline-none sm:px-6 lg:py-20">
-        <span className="inline-flex items-center rounded-full bg-teal-soft px-3 py-1 text-[0.82rem] font-semibold text-teal">
-          <Bi ne={nePage?.audience ?? page.audience} en={page.audience} />
-        </span>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="inline-flex items-center rounded-full bg-teal-soft px-3 py-1 text-[0.82rem] font-semibold text-teal">
+            <Bi ne={nePage?.audience ?? page.audience} en={page.audience} />
+          </span>
+          {program?.status && (
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.82rem] font-semibold ${
+                program.status.kind === "live"
+                  ? "bg-[#FBEAEC] text-crimson-deep"
+                  : "border border-line bg-surface text-ink"
+              }`}
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  program.status.kind === "live" ? "bg-crimson" : "bg-teal"
+                }`}
+                aria-hidden="true"
+              />
+              <Bi ne={program.status.ne} en={program.status.en} />
+            </span>
+          )}
+        </div>
 
         <h1 className="display-md mt-5 text-[2.3rem] text-ink sm:text-[3.3rem]">
           <Bi ne={nePage?.title ?? page.title} en={page.title} />

@@ -48,6 +48,11 @@ export interface TrainingProgram {
   detailSlug?: string;
   intakeNote?: string;
   featured?: boolean;
+  status?: {
+    kind: "live" | "upcoming";
+    ne: string;
+    en: string;
+  };
   syllabus: string[];
   waText: string;
   waNumber?: string;

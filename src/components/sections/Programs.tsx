@@ -84,9 +84,28 @@ export function Programs() {
                 className="flex flex-col rounded-[14px] border border-line bg-surface p-7 sm:p-9"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full bg-teal-soft px-3 py-1 text-[0.78rem] font-semibold text-teal">
-                    {duration}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-teal-soft px-3 py-1 text-[0.78rem] font-semibold text-teal">
+                      {duration}
+                    </span>
+                    {p.status && (
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.78rem] font-semibold ${
+                          p.status.kind === "live"
+                            ? "bg-[#FBEAEC] text-crimson-deep"
+                            : "border border-line bg-snow text-ink"
+                        }`}
+                      >
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            p.status.kind === "live" ? "bg-crimson" : "bg-teal"
+                          }`}
+                          aria-hidden="true"
+                        />
+                        {pick(lang, p.status.ne, p.status.en)}
+                      </span>
+                    )}
+                  </div>
                   {format && <p className="text-[0.84rem] font-medium text-ink-3">{format}</p>}
                 </div>
 
