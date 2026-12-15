@@ -51,6 +51,10 @@ try {
     .replace(/<link\b[^>]*rel="(?:canonical|modulepreload)"[^>]*>/g, '')
     .replace(/<!--[\s\S]*?-->/g, '');
 
+  const staticLangScript = `<script>(function(){try{var p=new URLSearchParams(location.search).get('lang');var s=localStorage.getItem('natds-lang');var l=(p==='en'||p==='ne')?p:(s==='en'||s==='ne')?s:'ne';document.documentElement.lang=l;document.documentElement.dataset.lang=l;document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-natds-lang-toggle]');if(!b)return;var n=document.documentElement.dataset.lang==='en'?'ne':'en';document.documentElement.dataset.lang=n;document.documentElement.lang=n;try{localStorage.setItem('natds-lang',n)}catch(_){}})}catch(_){}})()</script>`;
+
+  const galleryLightboxScript = `<script>(function(){var btns=[].slice.call(document.querySelectorAll('[data-gallery-preview]'));if(!btns.length)return;var idx=-1,ov=null,img=null,cap=null,cnt=null,prevFocus=null;function show(i){idx=(i+btns.length)%btns.length;var b=btns[idx];img.src=b.getAttribute('data-src')||'';img.alt=b.getAttribute('data-alt')||'';cap.textContent=img.alt;cnt.textContent=String(idx+1).padStart(2,'0')+' / '+String(btns.length).padStart(2,'0');}function close(){if(!ov)return;ov.remove();ov=null;document.body.style.overflow='';if(prevFocus&&prevFocus.focus)prevFocus.focus();}function open(i){prevFocus=document.activeElement;if(!ov){ov=document.createElement('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.style.cssText='position:fixed;inset:0;z-index:120;background:rgba(10,25,30,.95);display:flex;align-items:center;justify-content:center;padding:16px;color:#F7F9F8';ov.innerHTML='<div style="position:relative;max-width:1040px;width:100%;background:#12272F;border-radius:12px;overflow:hidden;border:1px solid #1E363E"><div style="background:#061216;display:flex;align-items:center;justify-content:center;padding:16px;position:relative"><img style="max-height:70vh;max-width:100%;object-fit:contain" /><button type="button" data-g-prev aria-label="Previous" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:999px;border:0;background:rgba(10,25,30,.85);color:#F7F9F8;font-size:20px;cursor:pointer">&#8249;</button><button type="button" data-g-next aria-label="Next" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:999px;border:0;background:rgba(10,25,30,.85);color:#F7F9F8;font-size:20px;cursor:pointer">&#8250;</button></div><div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px"><p data-g-cap style="margin:0;font-size:.92rem;color:#C2DDD8"></p><div style="display:flex;align-items:center;gap:14px;shrink:0"><span data-g-cnt style="font-size:.85rem;font-weight:700;color:#C2DDD8"></span><button type="button" data-g-close aria-label="Close" style="width:44px;height:44px;border-radius:8px;border:1px solid #1E363E;background:#0A191E;color:#F7F9F8;font-size:18px;cursor:pointer">&times;</button></div></div></div>';img=ov.querySelector('img');cap=ov.querySelector('[data-g-cap]');cnt=ov.querySelector('[data-g-cnt]');ov.addEventListener('click',function(e){if(e.target===ov)close();});ov.querySelector('[data-g-prev]').addEventListener('click',function(){show(idx-1);});ov.querySelector('[data-g-next]').addEventListener('click',function(){show(idx+1);});ov.querySelector('[data-g-close]').addEventListener('click',close);document.body.appendChild(ov);document.body.style.overflow='hidden';ov.querySelector('[data-g-close]').focus();}show(i);}btns.forEach(function(b,i){b.addEventListener('click',function(){open(i);});});document.addEventListener('keydown',function(e){if(!ov)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(idx+1);else if(e.key==='ArrowLeft')show(idx-1);});var vp=document.querySelector('.filmstrip-viewport');if(vp){var back=document.querySelector('[aria-label="Scroll filmstrip backward"]');var fwd=document.querySelector('[aria-label="Scroll filmstrip forward"]');if(back)back.addEventListener('click',function(){vp.scrollBy({left:-280,behavior:'smooth'});});if(fwd)fwd.addEventListener('click',function(){vp.scrollBy({left:280,behavior:'smooth'});});}})()</script>`;
+
   const ogImageAlt = `${BRAND.name} — ${BRAND.fullName}`;
 
   for (const page of TRAINING_PAGES) {
@@ -115,10 +119,11 @@ try {
       <meta name="twitter:title" content="${escape(title)}" />
       <meta name="twitter:description" content="${escape(page.description)}" />
       <meta name="twitter:image" content="${BRAND.url}/images/og-image.png" />
-      <script type="application/ld+json">${json(structured)}</script>`;
+      <script type="application/ld+json">${json(structured)}</script>
+      ${staticLangScript}`;
     const directory = `dist/training/${page.slug}`;
     await mkdir(directory, {recursive: true});
-    await writeFile(`${directory}/index.html`, `<!doctype html><html lang="en"><head>${head}</head><body>${renderTraining(page.slug)}</body></html>`);
+    await writeFile(`${directory}/index.html`, `<!doctype html><html lang="ne" data-lang="ne"><head>${head}</head><body>${renderTraining(page.slug)}</body></html>`);
   }
 
   const galleryUrl = `${BRAND.url}/gallery/`;
@@ -170,9 +175,10 @@ try {
       <meta name="twitter:title" content="${escape(galleryTitle)}" />
       <meta name="twitter:description" content="${escape(galleryDescription)}" />
       <meta name="twitter:image" content="${BRAND.url}/images/og-image.png" />
-      <script type="application/ld+json">${json(galleryStructured)}</script>`;
+      <script type="application/ld+json">${json(galleryStructured)}</script>
+      ${staticLangScript}`;
   await mkdir('dist/gallery', {recursive: true});
-  await writeFile('dist/gallery/index.html', `<!doctype html><html lang="en"><head>${galleryHead}</head><body>${renderGallery()}</body></html>`);
+  await writeFile('dist/gallery/index.html', `<!doctype html><html lang="ne" data-lang="ne"><head>${galleryHead}</head><body>${renderGallery()}${galleryLightboxScript}</body></html>`);
 
   const fieldNotesUrl = `${BRAND.url}/field-notes/`;
   const fieldNotesTitle = 'Field notes | NATDS';
@@ -224,9 +230,10 @@ try {
       <meta name="twitter:title" content="${escape(fieldNotesTitle)}" />
       <meta name="twitter:description" content="${escape(fieldNotesDescription)}" />
       <meta name="twitter:image" content="${BRAND.url}/images/og-image.png" />
-      <script type="application/ld+json">${json(fieldNotesStructured)}</script>`;
+      <script type="application/ld+json">${json(fieldNotesStructured)}</script>
+      ${staticLangScript}`;
   await mkdir('dist/field-notes', {recursive: true});
-  await writeFile('dist/field-notes/index.html', `<!doctype html><html lang="en"><head>${fieldNotesHead}</head><body>${renderFieldNotesIndex()}</body></html>`);
+  await writeFile('dist/field-notes/index.html', `<!doctype html><html lang="ne" data-lang="ne"><head>${fieldNotesHead}</head><body>${renderFieldNotesIndex()}</body></html>`);
 
   const sitemap = await readFile('public/sitemap.xml', 'utf8');
   const entries = TRAINING_PAGES.map((page) => `  <url><loc>${BRAND.url}/training/${page.slug}/</loc></url>`).join('\n');

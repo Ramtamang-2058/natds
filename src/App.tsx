@@ -1,21 +1,24 @@
-import {Navbar} from "@/components/layout/Navbar";
-import {Footer} from "@/components/layout/Footer";
-import {WhatsAppDock} from "@/components/layout/WhatsAppDock";
-import {HomePage} from "@/pages/HomePage";
-import {useNavigation} from "@/hooks/useNavigation";
 import {MotionConfig} from "motion/react";
+import {Footer} from "@/components/layout/Footer";
+import {Navbar} from "@/components/layout/Navbar";
+import {WhatsAppDock} from "@/components/layout/WhatsAppDock";
+import {useNavigation} from "@/hooks/useNavigation";
+import {LanguageProvider, pick, useLanguage} from "@/i18n";
+import {NE_UI} from "@/locales/ne";
+import {HomePage} from "@/pages/HomePage";
 
-export function App() {
+function AppShell() {
   const nav = useNavigation();
+  const {lang} = useLanguage();
 
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className="min-h-screen flex flex-col font-sans bg-snow text-ink overflow-x-hidden"
+        className="min-h-screen flex flex-col overflow-x-clip bg-snow font-sans text-ink"
         id="natds-main"
       >
         <a href="#main-content" className="skip-link">
-          Skip to main content
+          {pick(lang, NE_UI.skipToMain, "Skip to main content")}
         </a>
 
         <Navbar
@@ -24,7 +27,7 @@ export function App() {
           handleNavClick={nav.handleNavClick}
         />
 
-        <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col outline-none">
+        <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
           <HomePage handleNavClick={nav.handleNavClick} />
         </main>
 
@@ -36,6 +39,14 @@ export function App() {
         />
       </div>
     </MotionConfig>
+  );
+}
+
+export function App() {
+  return (
+    <LanguageProvider>
+      <AppShell />
+    </LanguageProvider>
   );
 }
 

@@ -3,7 +3,9 @@ import {AnimatePresence, motion, useReducedMotion} from "motion/react";
 import {useEffect, useRef, useState} from "react";
 import {MediaSlot} from "@/components/media/MediaSlot";
 import {Filmstrip} from "@/components/sections/Filmstrip";
+import {Bi, StaticFooter, StaticHeader} from "@/components/ui/StaticBilingual";
 import {BRAND, EVENTS, waLink} from "@/data";
+import {NE_EVENTS} from "@/locales/ne";
 import type {EventItem} from "@/types";
 
 interface GalleryPhoto {
@@ -34,10 +36,10 @@ const GALLERY_PHOTOS: GalleryPhoto[] = EVENTS.flatMap((event) => [
   })),
 ]);
 
-const EVENT_TONES: Record<string, {band: string; marker: string}> = {
-  "ime-group": {band: "bg-[#F2E9E7]", marker: "before:bg-crimson"},
-  "prakriti-resource-center": {band: "bg-[#E8F0EB]", marker: "before:bg-river"},
-  "nist-higher-education": {band: "bg-[#E9EEF2]", marker: "before:bg-ink"},
+const EVENT_TONES: Record<string, {band: string}> = {
+  "ime-group": {band: "bg-surface"},
+  "prakriti-resource-center": {band: "bg-mist"},
+  "nist-higher-education": {band: "bg-surface"},
 };
 
 function PhotoButton({
@@ -56,17 +58,21 @@ function PhotoButton({
   return (
     <button
       type="button"
+      data-gallery-preview=""
+      data-src={src}
+      data-alt={alt}
+      data-event={eventId}
       onClick={() => onPreview(eventId, src)}
       aria-label={`Open larger photo: ${alt}`}
-      className={`gallery-photo group relative block overflow-hidden rounded-[4px] text-left transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.99] focus-visible:outline-offset-4 ${className}`}
+      className={`gallery-photo group relative block overflow-hidden rounded-[10px] text-left transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.99] focus-visible:outline-offset-4 ${className}`}
     >
       <MediaSlot
         src={src}
         alt={alt}
         placeholderLabel={`${eventId}/…`}
-        className="h-full w-full object-cover transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.035] group-focus-visible:scale-[1.035] motion-reduce:transition-none"
+        className="h-full w-full object-cover transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03] group-focus-visible:scale-[1.03] motion-reduce:transition-none"
       />
-      <span aria-hidden="true" className="gallery-photo-cue absolute bottom-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-[3px] bg-night/85 text-snow opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+      <span aria-hidden="true" className="gallery-photo-cue absolute bottom-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-[8px] bg-night/85 text-snow opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
         <Maximize2 className="h-4 w-4" />
       </span>
     </button>
@@ -145,14 +151,14 @@ function PhotoViewer({
         role="dialog"
         aria-modal="true"
         aria-label={`${photo.eventTitle} photo viewer`}
-        className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-[4px] bg-night-2 shadow-2xl lg:flex-row"
+        className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-[12px] bg-night-2 shadow-2xl lg:flex-row"
         initial={reduceMotion ? false : {y: 10, scale: 0.97}}
         animate={{y: 0, scale: 1}}
         exit={reduceMotion ? undefined : {y: 6, scale: 0.985}}
         transition={{duration: 0.2, ease: [0.23, 1, 0.32, 1]}}
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="relative flex min-h-[36vh] flex-1 items-center justify-center bg-[#091D21] p-3 sm:p-6">
+        <div className="relative flex min-h-[36vh] flex-1 items-center justify-center bg-[#061216] p-3 sm:p-6">
           <img src={photo.src} alt={photo.alt} className="max-h-[55vh] max-w-full object-contain sm:max-h-[72vh]" />
           <button
             type="button"
@@ -174,13 +180,13 @@ function PhotoViewer({
         <aside className="flex shrink-0 flex-col justify-between gap-6 p-5 sm:p-7 lg:w-64">
           <div>
             <div className="flex items-start justify-between gap-5">
-              <p className="label !text-glacier">{photo.sector}</p>
+              <p className="text-[0.82rem] font-semibold text-glacier">{photo.sector}</p>
               <button
                 ref={closeRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close photo viewer"
-                className="-mr-2 -mt-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] text-snow transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-night hover:text-glacier active:scale-[0.94]"
+                className="-mr-2 -mt-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] text-snow transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-night hover:text-glacier active:scale-[0.94]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -217,20 +223,22 @@ function Certificates({event, onPreview}: {event: EventItem; onPreview: (eventId
 
   return (
     <div className="mt-12">
-      <p className="label text-ink-3">Certificate handover · {certs.length}</p>
-      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+      <p className="text-[0.84rem] font-semibold text-ink-3">
+        <Bi ne={`प्रमाणपत्र वितरण · ${certs.length}`} en={`Certificate handover · ${certs.length}`} />
+      </p>
+      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
         {preview.map((src, i) => tile(src, i))}
       </div>
 
       {rest.length > 0 && (
-        <details className="group mt-3">
+        <details className="group mt-4">
           <summary className="label inline-flex min-h-[44px] cursor-pointer list-none items-center gap-2 text-ink-2 marker:content-none">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-line text-ink-2 transition-[color,border-color,transform] duration-300 group-open:rotate-90 group-open:border-ink group-open:text-ink">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-line bg-surface text-ink-2 transition-[color,border-color,transform] duration-200 group-open:rotate-45 group-open:border-ink group-open:text-ink">
               +
             </span>
-            Show all {certs.length} certificate photos
+            <Bi ne={`सबै ${certs.length} प्रमाणपत्र तस्बिर हेर्नुहोस्`} en={`Show all ${certs.length} certificate photos`} />
           </summary>
-          <div className="cert-extra mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+          <div className="cert-extra mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
             {rest.map((src, i) => tile(src, previewCount + i))}
           </div>
         </details>
@@ -244,18 +252,20 @@ function Feedback({event}: {event: EventItem}) {
 
   return (
     <div className="mt-12">
-      <p className="label text-ink-3">In their words</p>
+      <p className="text-[0.84rem] font-semibold text-ink-3">
+        <Bi ne="सहभागीका विचार" en="In their words" />
+      </p>
       <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {event.feedback.map((item) => {
           const isLandscape = item.aspect === "landscape";
           return (
-            <figure key={item.src} className="flex flex-col rounded-[4px] border border-line bg-surface p-4">
-              <div className="flex items-center justify-center rounded-[3px] bg-night">
+            <figure key={item.src} className="flex flex-col rounded-[12px] border border-line bg-surface p-4">
+              <div className="flex items-center justify-center rounded-[8px] bg-night">
                 <video
                   className={
                     isLandscape
-                      ? "photo-filter aspect-video w-full rounded-[3px] bg-night object-cover"
-                      : "photo-filter aspect-[9/16] w-full max-w-[15rem] rounded-[3px] bg-night object-cover object-top"
+                      ? "photo-filter aspect-video w-full rounded-[8px] bg-night object-cover"
+                      : "photo-filter aspect-[9/16] w-full max-w-[15rem] rounded-[8px] bg-night object-cover object-top"
                   }
                   src={item.src}
                   poster={item.poster}
@@ -266,12 +276,12 @@ function Feedback({event}: {event: EventItem}) {
                 />
               </div>
               <figcaption className="mt-3">
-                <p className="label text-crimson">
+                <p className="text-[0.82rem] font-semibold text-teal">
                   {[item.role, item.duration].filter(Boolean).join(" · ") || event.sector}
                 </p>
                 <p className="display-sm mt-1 text-[1.05rem] text-ink">{item.name}</p>
                 {item.summary && (
-                  <p className="mt-1.5 text-[0.9rem] leading-[1.55] text-ink-2">{item.summary}</p>
+                  <p className="mt-1.5 text-[0.9rem] leading-[1.6] text-ink-2">{item.summary}</p>
                 )}
               </figcaption>
             </figure>
@@ -291,10 +301,11 @@ function Album({event, index, onPreview}: {
   const sidePhotos = rest.slice(0, 2);
   const extraPhotos = rest.slice(2);
   const flip = index % 2 === 1;
-  const tone = EVENT_TONES[event.id] ?? {band: "bg-mist", marker: "before:bg-river"};
+  const tone = EVENT_TONES[event.id] ?? {band: "bg-mist"};
+  const neEv = NE_EVENTS[event.id];
 
   return (
-    <section id={event.id} className={`event-spread relative scroll-mt-24 border-y border-line py-10 pl-5 pr-4 sm:py-14 sm:pl-8 lg:py-16 lg:pl-10 lg:pr-8 ${tone.band} before:absolute before:inset-y-0 before:left-0 before:w-1 before:content-[''] ${tone.marker}`}>
+    <section id={event.id} className={`scroll-mt-24 border-y border-line px-4 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16 ${tone.band}`}>
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
         <div className={`lg:col-span-4 ${flip ? "lg:order-2 lg:col-start-9" : ""}`}>
           <div className="flex items-center gap-3">
@@ -306,24 +317,30 @@ function Album({event, index, onPreview}: {
                 decoding="async"
                 className={
                   event.logoDark
-                    ? "h-10 w-auto rounded-[3px] bg-night p-0.5"
+                    ? "h-10 w-auto rounded-[6px] bg-night p-1"
                     : "h-10 w-auto"
                 }
               />
             )}
-            <p className={`label ${event.id === "ime-group" ? "text-crimson" : event.id === "prakriti-resource-center" ? "text-river" : "text-ink"}`}>
-              {event.sector}
+            <p className="text-[0.82rem] font-semibold text-teal">
+              <Bi ne={neEv?.sector ?? event.sector} en={event.sector} />
               {event.date ? ` · ${event.date}` : ""}
             </p>
           </div>
-          <h2 className="display-md mt-2 text-[2rem] text-ink sm:text-[2.5rem]">{event.title}</h2>
-          <p className="mt-1 text-[0.95rem] text-ink-3">{event.location}</p>
-          <p className="mt-5 text-[1.02rem] leading-[1.65] text-ink-2">{event.note}</p>
+          <h2 className="display-md mt-2.5 text-[1.95rem] text-ink sm:text-[2.4rem]">
+            <Bi ne={neEv?.title ?? event.title} en={event.title} />
+          </h2>
+          <p className="mt-1 text-[0.95rem] text-ink-3">
+            <Bi ne={neEv?.location ?? event.location} en={event.location} />
+          </p>
+          <p className="mt-5 text-[1rem] leading-[1.7] text-ink-2">
+            <Bi ne={neEv?.note ?? event.note} en={event.note} />
+          </p>
 
           {event.participants && event.participants.length > 0 && (
             <details className="mt-6 border-t border-line pt-4">
               <summary className="label inline-flex min-h-[44px] cursor-pointer list-none items-center text-ink-2 marker:content-none">
-                Participants · {event.participants.length}
+                <Bi ne={`सहभागीहरू · ${event.participants.length}`} en={`Participants · ${event.participants.length}`} />
               </summary>
               <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-1.5 text-[0.92rem] leading-snug text-ink-2 sm:grid-cols-2">
                 {event.participants.map((name) => (
@@ -374,11 +391,8 @@ function Album({event, index, onPreview}: {
               )}
             </>
           ) : (
-            <figure className="flex aspect-[16/9] w-full flex-col items-center justify-center rounded-[4px] border border-line bg-mist p-6 text-center">
+            <figure className="flex aspect-[16/9] w-full flex-col items-center justify-center rounded-[10px] border border-line bg-mist p-6 text-center">
               <span className="label text-ink-3">Photos are being added</span>
-              <span className="mt-2 max-w-xs text-[0.9rem] leading-relaxed text-ink-3">
-                Feedback photos and clips from this training will appear here soon.
-              </span>
             </figure>
           )}
 
@@ -387,7 +401,7 @@ function Album({event, index, onPreview}: {
               {event.videoPaths.map((src, i) => (
                 <video
                   key={src}
-                  className="photo-filter aspect-video w-full rounded-[4px] bg-night object-cover"
+                  className="photo-filter aspect-video w-full rounded-[10px] bg-night object-cover"
                   src={src}
                   controls
                   preload="none"
@@ -413,33 +427,37 @@ export function GalleryPage() {
     if (index >= 0) setSelectedIndex(index);
   };
   const closePhoto = () => setSelectedIndex(null);
+  const waHref = waLink("Hello NATDS! I'd like to discuss training for my organisation.");
 
   return (
     <div className="min-h-screen bg-snow text-ink">
-      <a href="#album-list" className="skip-link">Skip to training albums</a>
-      <header className="border-b border-line">
-        <nav aria-label="Main" className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6 lg:px-8">
-          <a href="/" className="inline-flex min-h-[44px] items-center gap-2.5" aria-label={`${BRAND.name} home`}>
-            <img src="/brand/emblem.webp" alt="" width={36} height={36} className="h-9 w-9" />
-            <span className="display-sm text-xl">{BRAND.name}</span>
-          </a>
-          <div className="flex flex-wrap items-center gap-6">
-            <a href="/#work" className="link inline-flex min-h-[44px] items-center">Recent work</a>
-            <a href="/field-notes/" className="link inline-flex min-h-[44px] items-center">Field notes</a>
-            <a href="/verify/" className="link inline-flex min-h-[44px] items-center">Verify</a>
-          </div>
-        </nav>
-      </header>
+      <a href="#album-list" className="skip-link">
+        <Bi ne="तालिम एल्बममा जानुहोस्" en="Skip to training albums" />
+      </a>
+      <StaticHeader
+        links={[
+          {href: "/#work", ne: "हालका कार्य", en: "Recent work"},
+          {href: "/field-notes/", ne: "फिल्ड नोट्स", en: "Field notes"},
+          {href: "/verify/", ne: "जाँच", en: "Verify"},
+        ]}
+      />
 
       <section className="bg-night text-snow">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-7">
-              <p className="label !text-glacier">Gallery</p>
-              <h1 className="display-md mt-3 max-w-3xl text-[2.55rem] text-snow sm:text-[3.8rem]">Training, seen from inside.</h1>
+              <span className="inline-flex items-center rounded-full border border-line-dark bg-night-2 px-3 py-1 text-[0.8rem] font-semibold text-glacier">
+                <Bi ne="तालिम ग्यालेरी" en="Gallery" />
+              </span>
+              <h1 className="display-md mt-4 max-w-3xl text-[2.45rem] text-snow sm:text-[3.6rem]">
+                <Bi ne="तालिम कोठाभित्रका वास्तविक झलक।" en="Training, seen from inside." />
+              </h1>
             </div>
             <p className="max-w-xl text-[1rem] leading-[1.7] text-glacier lg:col-span-5">
-              Real sessions, hands-on work and the people in the room. Browse the photo roll, then step into each engagement. Participant emails are never published.
+              <Bi
+                ne="वास्तविक सत्र, प्रयोगात्मक अभ्यास र कोठाभित्रका सहभागीहरू। सहभागीको इमेल कहिल्यै सार्वजनिक गरिँदैन।"
+                en="Real sessions, hands-on work and the people in the room. Browse the photo roll, then step into each engagement. Participant emails are never published."
+              />
             </p>
           </div>
 
@@ -450,7 +468,7 @@ export function GalleryPage() {
               <a
                 key={event.id}
                 href={`#${event.id}`}
-                className="inline-flex min-h-[44px] items-center border-b border-transparent text-[0.88rem] font-semibold text-snow transition-colors hover:border-crimson hover:text-glacier focus-visible:text-glacier"
+                className="inline-flex min-h-[44px] items-center border-b border-transparent text-[0.9rem] font-semibold text-snow transition-colors hover:border-crimson hover:text-glacier focus-visible:text-glacier"
               >
                 {event.title}
               </a>
@@ -464,34 +482,28 @@ export function GalleryPage() {
           <Album key={event.id} event={event} index={index} onPreview={openPhoto} />
         ))}
 
-        <div className="border-t border-line bg-mist px-6 py-10 sm:px-9 lg:py-14">
-          <h2 className="display-md max-w-xl text-[2rem] sm:text-[2.6rem]">Bring your team into the room.</h2>
-          <p className="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-ink-2">
-            Tell us the workflow, the team and the deadline. We shape the sessions around your own work.
+        <div className="rounded-[16px] border border-line bg-mist px-6 py-10 sm:px-9 lg:py-14">
+          <h2 className="display-md max-w-xl text-[1.95rem] text-ink sm:text-[2.5rem]">
+            <Bi ne="आफ्नो टिमलाई पनि तालिम कोठामा ल्याउनुहोस्।" en="Bring your team into the room." />
+          </h2>
+          <p className="mt-4 max-w-xl text-[1.02rem] leading-[1.7] text-ink-2">
+            <Bi
+              ne="तपाईंको workflow, टिम र समयसीमा बताउनुहोस्—हामी तपाईंकै कामअनुसार सत्र तयार गर्छौँ।"
+              en="Tell us the workflow, the team and the deadline. We shape the sessions around your own work."
+            />
           </p>
           <a
-            className="btn btn-primary mt-7 min-h-[44px]"
-            href={waLink("Hello NATDS! I'd like to discuss training for my organisation.")}
+            className="btn btn-primary mt-7 min-h-[46px]"
+            href={waHref}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Discuss training on WhatsApp
+            <Bi ne="WhatsApp मा तालिमबारे कुरा गर्नुहोस्" en="Discuss training on WhatsApp" />
           </a>
         </div>
       </main>
 
-      <footer className="border-t border-line px-4 py-8 text-center text-ink-2">
-        <a href="/" className="link inline-flex min-h-[44px] items-center text-ink">{BRAND.fullName}</a>
-        <p className="mt-2">{BRAND.location}</p>
-        <a
-          className="link mt-2 inline-flex min-h-[44px] items-center"
-          href={waLink("Hello NATDS! I'd like to discuss training for my organisation.")}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {BRAND.whatsappDisplay}
-        </a>
-      </footer>
+      <StaticFooter waHref={waHref} waDisplay={BRAND.whatsappDisplay} />
       <AnimatePresence>
         {selectedIndex !== null && (
           <PhotoViewer

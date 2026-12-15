@@ -1,4 +1,6 @@
+import {Bi, StaticFooter, StaticHeader} from "@/components/ui/StaticBilingual";
 import {BRAND, CAMPAIGN_VIDEOS, EVENTS, TRAINING_COPY, TRAINING_PAGES, TRAINING_PROGRAMS, waLink} from "@/data";
+import {NE_PROGRAMS, NE_TRAINING_COPY, NE_TRAINING_PAGES} from "@/locales/ne";
 import type {TrainingPage as TrainingPageData} from "@/types";
 
 interface StaticClip {
@@ -63,67 +65,107 @@ function getPageClips(slug: string): StaticClip[] {
 
 export function TrainingPage({page}: {page: TrainingPageData}) {
   const program = TRAINING_PROGRAMS.find((item) => item.id === page.programId);
+  const nePage = NE_TRAINING_PAGES[page.slug];
+  const neProgram = program ? NE_PROGRAMS[program.id] : undefined;
   const clips = getPageClips(page.slug);
+
+  const waHref = waLink(`Hi NATDS! I'm interested in ${page.title}. Please share the details.`, program?.waNumber);
 
   return (
     <div className="min-h-screen bg-snow text-ink">
-      <a href="#main-content" className="skip-link">Skip to main content</a>
-      <header className="border-b border-line">
-        <nav aria-label="Main" className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6 lg:px-8">
-          <a href="/" className="inline-flex min-h-[44px] items-center gap-2.5" aria-label={`${BRAND.name} home`}>
-            <img src="/brand/emblem.webp" alt="" width={36} height={36} className="h-9 w-9" />
-            <span className="display-sm text-xl">{BRAND.name}</span>
-          </a>
-          <div className="flex flex-wrap items-center gap-6">
-            <a href="/#programs" className="link inline-flex min-h-[44px] items-center">{TRAINING_COPY.directoryHeading}</a>
-            <a href="/gallery/" className="link inline-flex min-h-[44px] items-center">Gallery</a>
-            <a href="/verify/" className="link inline-flex min-h-[44px] items-center">Verify</a>
-          </div>
-        </nav>
-      </header>
-      <main id="main-content" tabIndex={-1} className="mx-auto max-w-4xl px-4 py-16 outline-none sm:px-6 lg:py-24">
-        <p className="label">{page.audience}</p>
-        <h1 className="display-md mt-5 text-[2.5rem] sm:text-[3.5rem]">{page.title}</h1>
-        <p className="mt-6 text-lg leading-relaxed text-ink-2">{page.intro}</p>
+      <a href="#main-content" className="skip-link">
+        <Bi ne="मुख्य सामग्रीमा जानुहोस्" en="Skip to main content" />
+      </a>
+      <StaticHeader
+        links={[
+          {href: "/#programs", ne: "तालिम कार्यक्रम", en: TRAINING_COPY.directoryHeading},
+          {href: "/gallery/", ne: "ग्यालेरी", en: "Gallery"},
+          {href: "/verify/", ne: "प्रमाणपत्र जाँच", en: "Verify"},
+        ]}
+      />
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-4xl px-4 py-14 outline-none sm:px-6 lg:py-20">
+        <span className="inline-flex items-center rounded-full bg-teal-soft px-3 py-1 text-[0.82rem] font-semibold text-teal">
+          <Bi ne={nePage?.audience ?? page.audience} en={page.audience} />
+        </span>
+
+        <h1 className="display-md mt-5 text-[2.3rem] text-ink sm:text-[3.3rem]">
+          <Bi ne={nePage?.title ?? page.title} en={page.title} />
+        </h1>
+        <p className="mt-6 text-[1.08rem] leading-[1.75] text-ink-2">
+          <Bi ne={nePage?.intro ?? page.intro} en={page.intro} />
+        </p>
+
         <div className="mt-8 flex flex-wrap items-center gap-4">
           <a
-            className="btn btn-primary min-h-[44px]"
-            href={waLink(`Hi NATDS! I'm interested in ${page.title}. Please share the details.`, program?.waNumber)}
+            className="btn btn-primary min-h-[46px]"
+            href={waHref}
             target="_blank"
             rel="noopener noreferrer"
           >
-            {TRAINING_COPY.enquiry} ({program?.waDisplay ?? BRAND.whatsappDisplay})
+            <Bi ne={NE_TRAINING_COPY.enquiry} en={TRAINING_COPY.enquiry} /> ({program?.waDisplay ?? BRAND.whatsappDisplay})
           </a>
         </div>
+
         <div className="mt-12 space-y-10">
-          {page.sections.map((section) => (
-            <section key={section.title}>
-              <h2 className="display-sm text-2xl">{section.title}</h2>
-              <p className="mt-3 leading-relaxed text-ink-2">{section.text}</p>
-            </section>
-          ))}
+          {page.sections.map((section, idx) => {
+            const neSec = nePage?.sections[idx];
+            return (
+              <section key={section.title} className="border-t border-line pt-8">
+                <h2 className="display-sm text-[1.45rem] text-ink">
+                  <Bi ne={neSec?.title ?? section.title} en={section.title} />
+                </h2>
+                <p className="mt-3 leading-[1.75] text-ink-2">
+                  <Bi ne={neSec?.text ?? section.text} en={section.text} />
+                </p>
+              </section>
+            );
+          })}
+
           {program && (
-            <section className="rounded-[4px] bg-mist p-6 sm:p-8">
-              <h2 className="display-sm text-2xl">{TRAINING_COPY.syllabusHeading}</h2>
-              <p className="mt-3 font-semibold">{program.title} · {program.duration}</p>
-              {program.format && <p className="mt-1 text-[0.95rem] text-ink-3">{program.format}</p>}
-              <ol className="mt-4 list-decimal space-y-3 pl-6 text-ink-2">
-                {program.syllabus.map((item) => <li key={item}>{item}</li>)}
+            <section className="rounded-[14px] border border-line bg-surface p-6 sm:p-8">
+              <h2 className="display-sm text-[1.45rem] text-ink">
+                <Bi ne={NE_TRAINING_COPY.syllabusHeading} en={TRAINING_COPY.syllabusHeading} />
+              </h2>
+              <p className="mt-3 font-semibold text-ink">
+                <Bi
+                  ne={`${neProgram?.title ?? program.title} · ${neProgram?.duration ?? program.duration}`}
+                  en={`${program.title} · ${program.duration}`}
+                />
+              </p>
+              {program.format && (
+                <p className="mt-1 text-[0.94rem] text-ink-3">
+                  <Bi ne={neProgram?.format ?? program.format} en={program.format} />
+                </p>
+              )}
+              <ol className="mt-5 divide-y divide-line border-t border-line">
+                {program.syllabus.map((item, i) => (
+                  <li key={item} className="flex gap-4 py-3 text-[0.96rem] text-ink-2">
+                    <span className="num w-6 shrink-0 text-[0.86rem] text-teal">
+                      <Bi ne={`०${i + 1}`} en={`0${i + 1}`} />
+                    </span>
+                    <span>
+                      <Bi ne={neProgram?.syllabus[i] ?? item} en={item} />
+                    </span>
+                  </li>
+                ))}
               </ol>
             </section>
           )}
+
           {clips.length > 0 && (
-            <section>
-              <h2 className="display-sm text-2xl">In the room &amp; program previews</h2>
+            <section className="border-t border-line pt-8">
+              <h2 className="display-sm text-[1.45rem] text-ink">
+                <Bi ne="तालिम कोठा र कार्यक्रम झलक" en="In the room & program previews" />
+              </h2>
               <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                 {clips.map((clip) => (
-                  <figure key={clip.src} className="flex flex-col rounded-[4px] border border-line bg-surface p-4">
-                    <div className="flex items-center justify-center rounded-[3px] bg-night">
+                  <figure key={clip.src} className="flex flex-col rounded-[12px] border border-line bg-surface p-4">
+                    <div className="flex items-center justify-center rounded-[8px] bg-night">
                       <video
                         className={
                           clip.aspect === "portrait"
-                            ? "aspect-[9/16] w-full max-w-[16rem] rounded-[3px] bg-night object-cover object-top"
-                            : "aspect-video w-full rounded-[3px] bg-night object-cover"
+                            ? "aspect-[9/16] w-full max-w-[16rem] rounded-[8px] bg-night object-cover object-top"
+                            : "aspect-video w-full rounded-[8px] bg-night object-cover"
                         }
                         src={clip.src}
                         poster={clip.poster}
@@ -134,13 +176,13 @@ export function TrainingPage({page}: {page: TrainingPageData}) {
                       />
                     </div>
                     <figcaption className="mt-4">
-                      <p className="label text-crimson">
+                      <p className="text-[0.8rem] font-semibold text-teal">
                         {clip.subtitle}
                         {clip.duration ? ` · ${clip.duration}` : ""}
                       </p>
                       <p className="display-sm mt-1 text-[1.1rem] text-ink">{clip.title}</p>
                       {clip.caption && (
-                        <p className="mt-2 text-[0.92rem] leading-[1.55] text-ink-2">{clip.caption}</p>
+                        <p className="mt-2 text-[0.92rem] leading-[1.6] text-ink-2">{clip.caption}</p>
                       )}
                     </figcaption>
                   </figure>
@@ -148,58 +190,72 @@ export function TrainingPage({page}: {page: TrainingPageData}) {
               </div>
             </section>
           )}
-          <section>
-            <h2 className="display-sm text-2xl">{TRAINING_COPY.preparationHeading}</h2>
-            <p className="mt-3 leading-relaxed text-ink-2">{page.preparation}</p>
+
+          <section className="border-t border-line pt-8">
+            <h2 className="display-sm text-[1.45rem] text-ink">
+              <Bi ne={NE_TRAINING_COPY.preparationHeading} en={TRAINING_COPY.preparationHeading} />
+            </h2>
+            <p className="mt-3 leading-[1.75] text-ink-2">
+              <Bi ne={nePage?.preparation ?? page.preparation} en={page.preparation} />
+            </p>
           </section>
-          <section>
-            <h2 className="display-sm text-2xl">{TRAINING_COPY.deliveryHeading}</h2>
-            <p className="mt-3 leading-relaxed text-ink-2">{TRAINING_COPY.delivery}</p>
-            <p className="mt-3 leading-relaxed text-ink-2">{TRAINING_COPY.fees}</p>
+
+          <section className="border-t border-line pt-8">
+            <h2 className="display-sm text-[1.45rem] text-ink">
+              <Bi ne={NE_TRAINING_COPY.deliveryHeading} en={TRAINING_COPY.deliveryHeading} />
+            </h2>
+            <p className="mt-3 leading-[1.75] text-ink-2">
+              <Bi ne={NE_TRAINING_COPY.delivery} en={TRAINING_COPY.delivery} />
+            </p>
+            <p className="mt-3 leading-[1.75] text-ink-2">
+              <Bi ne={NE_TRAINING_COPY.fees} en={TRAINING_COPY.fees} />
+            </p>
           </section>
-          <section>
-            <h2 className="display-sm text-2xl"><a className="link" href="/#work">{TRAINING_COPY.proofHeading}</a></h2>
-            <p className="mt-3 leading-relaxed text-ink-2">{TRAINING_COPY.proof}</p>
+
+          <section className="border-t border-line pt-8">
+            <h2 className="display-sm text-[1.45rem] text-ink">
+              <a className="link" href="/#work">
+                <Bi ne={NE_TRAINING_COPY.proofHeading} en={TRAINING_COPY.proofHeading} />
+              </a>
+            </h2>
+            <p className="mt-3 leading-[1.75] text-ink-2">
+              <Bi ne={NE_TRAINING_COPY.proof} en={TRAINING_COPY.proof} />
+            </p>
             <div className="mt-4 flex flex-wrap gap-6">
               {page.articleSlug && (
                 <a className="link inline-flex min-h-[44px] items-center" href={`/field-notes/${page.articleSlug}.html`}>
-                  {TRAINING_COPY.articleLabel}
+                  <Bi ne={NE_TRAINING_COPY.articleLabel} en={TRAINING_COPY.articleLabel} />
                 </a>
               )}
               <a className="link inline-flex min-h-[44px] items-center" href="/gallery/">
-                View training gallery
+                <Bi ne="तालिम ग्यालेरी हेर्नुहोस्" en="View training gallery" />
               </a>
               <a className="link inline-flex min-h-[44px] items-center" href="/verify/">
-                Verify a certificate
+                <Bi ne="प्रमाणपत्र जाँच गर्नुहोस्" en="Verify a certificate" />
               </a>
             </div>
           </section>
         </div>
-        <nav aria-label={TRAINING_COPY.relatedHeading} className="mt-12 border-t border-line pt-8">
-          <h2 className="display-sm text-2xl">{TRAINING_COPY.relatedHeading}</h2>
-          <ul className="mt-5 space-y-2">
+
+        <nav aria-label={TRAINING_COPY.relatedHeading} className="mt-14 border-t border-line pt-8">
+          <h2 className="display-sm text-[1.45rem] text-ink">
+            <Bi ne={NE_TRAINING_COPY.relatedHeading} en={TRAINING_COPY.relatedHeading} />
+          </h2>
+          <ul className="mt-5 flex flex-wrap gap-2.5">
             {TRAINING_PAGES.filter((item) => item.slug !== page.slug).map((item) => (
               <li key={item.slug}>
-                <a className="link inline-flex min-h-[44px] items-center" href={`/training/${item.slug}/`}>
-                  {item.title}
+                <a
+                  className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-surface px-4 py-1.5 text-[0.92rem] font-semibold text-ink transition-colors hover:border-ink hover:text-crimson"
+                  href={`/training/${item.slug}/`}
+                >
+                  <Bi ne={NE_TRAINING_PAGES[item.slug]?.title ?? item.title} en={item.title} />
                 </a>
               </li>
             ))}
           </ul>
         </nav>
       </main>
-      <footer className="border-t border-line px-4 py-8 text-center text-ink-2">
-        <a href="/" className="link inline-flex min-h-[44px] items-center text-ink">{BRAND.fullName}</a>
-        <p className="mt-2">{BRAND.location}</p>
-        <a
-          className="link mt-2 inline-flex min-h-[44px] items-center"
-          href={waLink(`Hi NATDS! I'm interested in ${page.title}.`, program?.waNumber)}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {program?.waDisplay ?? BRAND.whatsappDisplay}
-        </a>
-      </footer>
+      <StaticFooter waHref={waHref} waDisplay={program?.waDisplay ?? BRAND.whatsappDisplay} />
     </div>
   );
 }

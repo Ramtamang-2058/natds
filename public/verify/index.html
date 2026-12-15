@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ne" data-lang="ne">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Verify a certificate — NATDS</title>
-<meta name="description" content="Verify a NATDS certificate of completion. Enter the certificate ID printed at the bottom of the certificate to confirm it is genuine.">
+<title>प्रमाणपत्र जाँच (Verify Certificate) — NATDS</title>
+<meta name="description" content="NATDS तालिम प्रमाणपत्र अनलाइन जाँच गर्नुहोस्। प्रमाणपत्रको तल छापिएको ID प्रविष्ट गरी प्रमाणिकता पुष्टि गर्नुहोस्।">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://natds.safalai.com.np/verify/">
 <meta property="og:title" content="Verify a certificate — NATDS">
@@ -17,62 +17,79 @@
 <meta name="twitter:title" content="Verify a certificate — NATDS">
 <meta name="twitter:description" content="Confirm a NATDS certificate of completion by its ID.">
 <meta name="twitter:image" content="https://natds.safalai.com.np/images/og-image.png">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.png">
+<script>
+(function(){try{var p=new URLSearchParams(location.search).get('lang');var s=localStorage.getItem('natds-lang');var l=(p==='en'||p==='ne')?p:(s==='en'||s==='ne')?s:'ne';document.documentElement.lang=l;document.documentElement.dataset.lang=l}catch(_){}})();
+</script>
 <style>
 :root{
-  --snow:#F4F5F2;--surface:#FFFFFF;--ink:#0E1A2B;--ink-2:#45505F;--ink-3:#596574;
-  --line:#D3D9D6;--crimson:#C0192C;--crimson-deep:#9A1122;
-  --green:#146B3A;--green-bg:#E7F3EC;--red:#9A1122;--red-bg:#FBEAEC;
+  --snow:#F7F9F8;--mist:#EBF1EF;--surface:#FFFFFF;--ink:#0A191E;--ink-2:#3A5056;--ink-3:#52676D;
+  --line:#D4E0DC;--teal:#0D736A;--teal-bg:#E3F2EF;--crimson:#C83228;--crimson-deep:#A0221A;
+  --red:#A0221A;--red-bg:#FBEAEC;--ease-out:cubic-bezier(.23,1,.32,1);
   box-sizing:border-box;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{-webkit-tap-highlight-color:transparent}
+html[data-lang="ne"] .t-en{display:none!important}
+html[data-lang="en"] .t-ne{display:none!important}
 body{
   margin:0;background:var(--snow);color:var(--ink);
-  font-family:Archivo,Arial,sans-serif;font-size:16px;line-height:1.55;
+  font-family:"Schibsted Grotesk","Noto Sans Devanagari",Arial,sans-serif;font-size:16px;line-height:1.6;
   -webkit-font-smoothing:antialiased;min-height:100dvh;
   display:flex;flex-direction:column;
 }
 button,a{touch-action:manipulation}
 button{user-select:none;-webkit-user-select:none}
 a{color:var(--crimson)}
-.wrap{width:100%;max-width:640px;margin:0 auto;padding:0 20px}
-header{padding:28px 0 8px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand img{width:38px;height:38px}
-.brand span{font-weight:800;font-size:17px;letter-spacing:.16em}
-main{flex:1;padding:24px 0 56px}
-h1{font-size:2rem;font-weight:800;letter-spacing:-.01em;margin:18px 0 8px;line-height:1.1}
-.lede{color:var(--ink-2);margin:0 0 26px;max-width:52ch}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:24px 22px}
-label{display:block;font-weight:600;font-size:.9rem;margin-bottom:8px}
+.wrap{width:100%;max-width:660px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:rgba(247,249,248,.94);backdrop-filter:blur(12px);padding:16px 0}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px}
+.brand img{width:36px;height:36px}
+.brand span{font-weight:800;font-size:18px;letter-spacing:.04em}
+.lang-btn{
+  min-height:38px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  transition:border-color 150ms var(--ease-out),transform 150ms var(--ease-out);
+}
+.lang-btn:active{transform:scale(.96)}
+.muted-lang{color:var(--ink-3)}
+main{flex:1;padding:36px 0 64px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--teal-bg);color:var(--teal);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700}
+h1{font-size:clamp(1.9rem,4vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:16px 0 10px;line-height:1.15}
+.lede{color:var(--ink-2);margin:0 0 28px;max-width:52ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 22px}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:8px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 input{
   flex:1;min-width:220px;font:inherit;font-weight:600;letter-spacing:.04em;
-  padding:13px 14px;border:1px solid var(--line);border-radius:3px;background:#fff;
-  color:var(--ink);text-transform:uppercase;
+  padding:13px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;
+  color:var(--ink);text-transform:uppercase;transition:border-color 150ms var(--ease-out);
 }
 input:focus{outline:2px solid var(--crimson);outline-offset:1px;border-color:var(--crimson)}
-input::placeholder{color:#667280;text-transform:none;font-weight:500;letter-spacing:0}
+input::placeholder{color:#5A6C72;text-transform:none;font-weight:500;letter-spacing:0}
 .btn{
-  font:inherit;font-weight:700;font-size:.95rem;border:0;border-radius:3px;
-  background:var(--crimson);color:#fff;padding:13px 26px;cursor:pointer;
-  transition:background-color 180ms cubic-bezier(.23,1,.32,1),transform 150ms cubic-bezier(.23,1,.32,1);
+  font:inherit;font-weight:700;font-size:.95rem;border:0;border-radius:8px;min-height:48px;
+  background:var(--crimson);color:#fff;padding:12px 24px;cursor:pointer;
+  transition:background-color 180ms var(--ease-out),transform 150ms var(--ease-out);
 }
 .btn:active:not(:disabled){transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){
   .btn:hover{background:var(--crimson-deep)}
+  .lang-btn:hover{border-color:var(--ink)}
 }
 .btn:disabled{opacity:.6;cursor:default}
-.hint{font-size:.85rem;color:var(--ink-3);margin-top:12px}
+.hint{font-size:.86rem;color:var(--ink-3);margin-top:12px}
 #result{margin-top:20px}
-.result-card{border-radius:4px;padding:20px 20px 18px;border:1px solid var(--line);background:var(--surface)}
-.result-card.ok{background:var(--green-bg);border-color:#BFDCCB}
+.result-card{border-radius:12px;padding:20px 20px 18px;border:1px solid var(--line);background:var(--surface)}
+.result-card.ok{background:var(--teal-bg);border-color:#B4DDD5}
 .result-card.bad{background:var(--red-bg);border-color:#EFCBD0}
 .result-card.neutral{background:var(--surface)}
-.badge{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
-.ok .badge{color:var(--green)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+.ok .badge{color:var(--teal)}
 .bad .badge{color:var(--red)}
 .dot{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
 .result-card h2{font-size:1.5rem;font-weight:800;margin:12px 0 2px;line-height:1.2}
@@ -82,34 +99,54 @@ input::placeholder{color:#667280;text-transform:none;font-weight:500;letter-spac
 .actions{margin-top:16px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .actions a{font-weight:700;font-size:.92rem;text-decoration:none;border-bottom:2px solid var(--crimson);padding-bottom:1px}
 .meta-id{font-weight:700;letter-spacing:.05em;font-size:.9rem;color:var(--ink-3);margin-top:14px;word-break:break-all}
-footer{border-top:1px solid var(--line);padding:20px 0 34px;font-size:.85rem;color:var(--ink-3)}
+footer{border-top:1px solid var(--line);padding:20px 0 34px;font-size:.86rem;color:var(--ink-3)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--ink-2)}
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
+  <div class="wrap head-row">
     <a class="brand" href="/">
       <img src="/brand/emblem.webp" alt="">
       <span>NATDS</span>
     </a>
+    <button type="button" class="lang-btn" data-natds-lang-toggle>
+      <span class="t-ne">नेपाली · <span class="muted-lang">EN</span></span>
+      <span class="t-en"><span class="muted-lang">नेपाली</span> · EN</span>
+    </button>
   </div>
 </header>
 
 <main>
   <div class="wrap">
-    <h1>Verify a certificate</h1>
-    <p class="lede">Enter the certificate ID printed at the bottom of a NATDS certificate to confirm that it is genuine.</p>
+    <span class="pill"><span class="t-ne">प्रमाणपत्र प्रमाणीकरण</span><span class="t-en">Certificate Verification</span></span>
+    <h1>
+      <span class="t-ne">प्रमाणपत्र अनलाइन जाँच गर्नुहोस्</span>
+      <span class="t-en">Verify a certificate</span>
+    </h1>
+    <p class="lede">
+      <span class="t-ne">NATDS तालिम प्रमाणपत्रको तल छापिएको प्रमाणपत्र ID प्रविष्ट गरी प्रमाणपत्र वास्तविक हो कि होइन पुष्टि गर्नुहोस्।</span>
+      <span class="t-en">Enter the certificate ID printed at the bottom of a NATDS certificate to confirm that it is genuine.</span>
+    </p>
 
     <div class="card">
       <form id="form" autocomplete="off">
-        <label for="id">Certificate ID</label>
+        <label for="id">
+          <span class="t-ne">प्रमाणपत्र ID (Certificate ID)</span>
+          <span class="t-en">Certificate ID</span>
+        </label>
         <div class="row">
           <input id="id" name="id" placeholder="NATDS-AIM-26B1-9999-P" spellcheck="false" autocapitalize="characters" enterkeyhint="go">
-          <button class="btn" id="go" type="submit">Verify</button>
+          <button class="btn" id="go" type="submit">
+            <span class="t-ne">जाँच गर्नुहोस्</span>
+            <span class="t-en">Verify</span>
+          </button>
         </div>
-        <p class="hint">The ID looks like <strong>NATDS-AIM-26B1-9999-P</strong> and is printed under the date on the certificate.</p>
+        <p class="hint">
+          <span class="t-ne">यो ID <strong>NATDS-AIM-26B1-9999-P</strong> जस्तो देखिन्छ र प्रमाणपत्रको मिति मुनि छापिएको हुन्छ।</span>
+          <span class="t-en">The ID looks like <strong>NATDS-AIM-26B1-9999-P</strong> and is printed under the date on the certificate.</span>
+        </p>
       </form>
       <div id="result" role="status" aria-live="polite"></div>
     </div>
@@ -119,7 +156,10 @@ footer a{color:var(--ink-2)}
 <footer>
   <div class="wrap">
     <span>© 2026 Nepal AI &amp; Tech Digital Solution</span>
-    <span>Questions? <a href="https://wa.me/9779818488715" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></span>
+    <span>
+      <span class="t-ne">सोधपुछ छ? <a href="https://wa.me/9779818488715" target="_blank" rel="noopener noreferrer">WhatsApp मा सन्देश पठाउनुहोस्</a></span>
+      <span class="t-en">Questions? <a href="https://wa.me/9779818488715" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></span>
+    </span>
   </div>
 </footer>
 
@@ -127,12 +167,26 @@ footer a{color:var(--ink-2)}
 <script src="/verify/records-lib.js"></script>
 <script>
 (function () {
+  var langBtn = document.querySelector("[data-natds-lang-toggle]");
+  if (langBtn) {
+    langBtn.addEventListener("click", function () {
+      var next = document.documentElement.dataset.lang === "en" ? "ne" : "en";
+      document.documentElement.dataset.lang = next;
+      document.documentElement.lang = next;
+      try { localStorage.setItem("natds-lang", next); } catch (_) {}
+    });
+  }
+
   var V = window.NatdsVerify;
   var form = document.getElementById("form");
   var input = document.getElementById("id");
   var button = document.getElementById("go");
   var out = document.getElementById("result");
   var cache = null;
+
+  function isNe() {
+    return document.documentElement.dataset.lang !== "en";
+  }
 
   function store() {
     try { return window.localStorage; } catch (e) { return null; }
@@ -175,37 +229,37 @@ footer a{color:var(--ink-2)}
 
   function notFound(id) {
     var card = el("div", "result-card bad");
-    card.appendChild(badge("No record found", true));
-    card.appendChild(el("p", "msg", "No record found. Check the ID or contact NATDS."));
+    card.appendChild(badge(isNe() ? "रेकर्ड भेटिएन" : "No record found", true));
+    card.appendChild(el("p", "msg", isNe() ? "यो ID को कुनै रेकर्ड भेटिएन। ID पुनः जाँच गर्नुहोस् वा NATDS मा सम्पर्क गर्नुहोस्।" : "No record found. Check the ID or contact NATDS."));
     card.appendChild(el("p", "meta-id", id));
     show(card);
   }
 
   function denied() {
     var card = el("div", "result-card neutral");
-    card.appendChild(badge("Too many attempts", false));
-    card.appendChild(el("p", "msg", "Too many attempts from this device. Please try again in a few minutes, or contact NATDS directly."));
+    card.appendChild(badge(isNe() ? "धेरै प्रयास" : "Too many attempts", false));
+    card.appendChild(el("p", "msg", isNe() ? "यस डिभाइसबाट धेरै प्रयास भयो। कृपया केही मिनेटपछि पुनः प्रयास गर्नुहोस्।" : "Too many attempts from this device. Please try again in a few minutes, or contact NATDS directly."));
     show(card);
   }
 
   function render(rec, id) {
     if (rec.revoked) {
       var revCard = el("div", "result-card bad");
-      revCard.appendChild(badge("Revoked", true));
-      revCard.appendChild(el("p", "msg", "This certificate has been revoked by NATDS and is no longer valid."));
+      revCard.appendChild(badge(isNe() ? "रद्द गरिएको" : "Revoked", true));
+      revCard.appendChild(el("p", "msg", isNe() ? "यो प्रमाणपत्र NATDS द्वारा रद्द गरिएको छ र हाल मान्य छैन।" : "This certificate has been revoked by NATDS and is no longer valid."));
       revCard.appendChild(el("p", "meta-id", id));
       show(revCard);
       return;
     }
     var okCard = el("div", "result-card ok");
-    okCard.appendChild(badge("Valid certificate", true));
+    okCard.appendChild(badge(isNe() ? "प्रमाणित प्रमाणपत्र" : "Valid certificate", true));
     okCard.appendChild(el("h2", null, rec.name));
     okCard.appendChild(el("p", "prog", rec.programme));
-    okCard.appendChild(el("p", "issued", "Issued " + V.formatDate(rec.date)));
+    okCard.appendChild(el("p", "issued", (isNe() ? "जारी मिति: " : "Issued ") + V.formatDate(rec.date)));
     var actions = el("div", "actions");
     var link = document.createElement("a");
     link.href = "/certificate/?id=" + encodeURIComponent(id);
-    link.textContent = "View certificate";
+    link.textContent = isNe() ? "प्रमाणपत्र हेर्नुहोस्" : "View certificate";
     actions.appendChild(link);
     okCard.appendChild(actions);
     okCard.appendChild(el("p", "meta-id", rec.id));
@@ -224,7 +278,7 @@ footer a{color:var(--ink-2)}
 
     button.disabled = true;
     var checkingCard = el("div", "result-card neutral");
-    checkingCard.appendChild(el("p", "msg", "Checking\u2026"));
+    checkingCard.appendChild(el("p", "msg", isNe() ? "जाँच हुँदैछ…" : "Checking\u2026"));
     show(checkingCard);
 
     var ready = cache
@@ -252,8 +306,8 @@ footer a{color:var(--ink-2)}
       .catch(function () {
         button.disabled = false;
         var errCard = el("div", "result-card neutral");
-        errCard.appendChild(badge("Connection problem", false));
-        errCard.appendChild(el("p", "msg", "Could not reach the verification service. Check your connection and try again."));
+        errCard.appendChild(badge(isNe() ? "सम्पर्क समस्या" : "Connection problem", false));
+        errCard.appendChild(el("p", "msg", isNe() ? "प्रमाणीकरण सेवामा जडान हुन सकेन। इन्टरनेट जाँच गरी पुनः प्रयास गर्नुहोस्।" : "Could not reach the verification service. Check your connection and try again."));
         show(errCard);
       });
   }

@@ -164,7 +164,7 @@ export function Filmstrip({
             type="button"
             onClick={() => move(-1)}
             aria-label="Scroll filmstrip backward"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-line-dark text-snow transition-[color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-glacier hover:text-glacier active:scale-[0.96]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[8px] border border-line-dark text-snow transition-[color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-glacier hover:text-glacier active:scale-[0.96]"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -174,7 +174,7 @@ export function Filmstrip({
             aria-label={isPaused ? "Resume automatic filmstrip scroll" : "Pause automatic filmstrip scroll"}
             aria-pressed={isPaused}
             disabled={Boolean(prefersReducedMotion)}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] border border-line-dark px-3 text-[0.82rem] font-semibold text-snow transition-[color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-glacier hover:text-glacier active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[8px] border border-line-dark px-3 text-[0.82rem] font-semibold text-snow transition-[color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-glacier hover:text-glacier active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isPaused || prefersReducedMotion
               ? <Play className="h-4 w-4" aria-hidden="true" />
@@ -185,7 +185,7 @@ export function Filmstrip({
             type="button"
             onClick={() => move(1)}
             aria-label="Scroll filmstrip forward"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-line-dark text-snow transition-[color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-glacier hover:text-glacier active:scale-[0.96]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[8px] border border-line-dark text-snow transition-[color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-glacier hover:text-glacier active:scale-[0.96]"
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
