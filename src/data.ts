@@ -307,6 +307,8 @@ export const TRAINING_PROGRAMS: TrainingProgram[] = [
       kind: "upcoming",
       ne: "आगामी कार्यक्रम",
       en: "Upcoming event",
+      joinNe: "आगामी ब्याचमा जोडिनुहोस्",
+      joinEn: "Join upcoming",
     },
     syllabus: [
       "Map a real week into do, delegate, automate, eliminate",
@@ -316,7 +318,7 @@ export const TRAINING_PROGRAMS: TrainingProgram[] = [
       "Security, bias and a one-page AI policy",
       "Leave with a 30-day implementation roadmap",
     ],
-    waText: "Hi NATDS! I'm interested in the AI for Managers & Executives course (8 sessions, 2 hrs each). Please share the details.",
+    waText: "Hi NATDS! I'd like to join the upcoming AI for Managers & Executives event (8 sessions, 2 hrs each). Please share the dates and joining details.",
     waNumber: "9779747887484",
     waDisplay: "+977 974-7887484",
   },
@@ -334,6 +336,8 @@ export const TRAINING_PROGRAMS: TrainingProgram[] = [
       kind: "live",
       ne: "हाल सञ्चालनमा · लाइभ ७–९",
       en: "Happening live · 7–9",
+      joinNe: "लाइभमा जोडिनुहोस्",
+      joinEn: "Join live",
     },
     syllabus: [
       "Literature search with Google Scholar, Semantic Scholar and Elicit",
@@ -344,7 +348,7 @@ export const TRAINING_PROGRAMS: TrainingProgram[] = [
       "Qualitative analysis and AI-assisted thematic coding",
       "Academic writing with citation discipline",
     ],
-    waText: "Hi NATDS! I'm interested in the Researcher Program. Please share the details.",
+    waText: "Hi NATDS! I'd like to join the live 7-9 Researcher Program currently happening. Please share the joining link and details.",
   },
   {
     id: "prog-professionals",

@@ -10,8 +10,8 @@ interface HeroProps {
   onPickSector: (id: string) => void;
 }
 
-export function Hero({onPickSector}: HeroProps) {
-  const {lang} = useLanguage();
+export function Hero({ onPickSector }: HeroProps) {
+  const { lang } = useLanguage();
   const reduceMotion = useReducedMotion();
   const [previewId, setPreviewId] = useState(SECTORS[0].id);
   const [videoOpen, setVideoOpen] = useState(false);
@@ -46,40 +46,57 @@ export function Hero({onPickSector}: HeroProps) {
   return (
     <section id="top" className="hero-precision-grid relative overflow-hidden bg-snow pt-[4.5rem]">
       {activeNotices.length > 0 && (
-        <div className="border-b border-line bg-mist/80">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1.5 px-4 py-2 text-[0.84rem] sm:px-6 lg:px-8">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+        <div className="border-b border-line bg-mist/90">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2 text-[0.84rem] sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {activeNotices.map((p) => {
                 const status = p.status!;
-                const title = pick(lang, NE_PROGRAMS[p.id]?.title ?? p.title, p.title);
+                const ne = NE_PROGRAMS[p.id];
+                const title = pick(lang, ne?.title ?? p.title, p.title);
+                const waText = pick(lang, ne?.waText ?? p.waText, p.waText);
                 const isLive = status.kind === "live";
                 return (
-                  <a
+                  <div
                     key={p.id}
-                    href={`#${p.id}`}
-                    className="group inline-flex min-h-[36px] items-center gap-2 font-medium text-ink-2 transition-[color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-ink active:scale-[0.98]"
+                    className="flex flex-wrap items-center gap-2 rounded-[10px] border border-line bg-surface px-3 py-1.5"
                   >
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[0.76rem] font-semibold ${
-                        isLive ? "bg-[#FBEAEC] text-crimson-deep" : "bg-teal-soft text-teal"
-                      }`}
+                    <a
+                      href={`#${p.id}`}
+                      className="inline-flex min-h-[36px] items-center gap-2 text-ink transition-colors hover:text-crimson"
                     >
                       <span
-                        className={`h-1.5 w-1.5 rounded-full ${isLive ? "bg-crimson" : "bg-teal"}`}
-                        aria-hidden="true"
-                      />
-                      {pick(lang, status.ne, status.en)}
-                    </span>
-                    <span className="font-semibold text-ink underline-offset-4 group-hover:underline">
-                      {title}
-                    </span>
-                  </a>
+                        className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[0.75rem] font-semibold ${
+                          isLive ? "bg-[#FBEAEC] text-crimson-deep" : "bg-teal-soft text-teal"
+                        }`}
+                      >
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${isLive ? "bg-crimson" : "bg-teal"}`}
+                          aria-hidden="true"
+                        />
+                        {pick(lang, status.ne, status.en)}
+                      </span>
+                      <span className="font-semibold">{title}</span>
+                    </a>
+                    <a
+                      href={waLink(waText, p.waNumber)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex min-h-[36px] items-center gap-1 rounded-full px-3.5 py-1 text-[0.78rem] font-bold transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96] ${
+                        isLive
+                          ? "bg-crimson text-white hover:bg-crimson-deep"
+                          : "bg-ink text-snow hover:bg-night-2"
+                      }`}
+                    >
+                      {pick(lang, status.joinNe, status.joinEn)}
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
                 );
               })}
             </div>
             <a
               href="#programs"
-              className="hidden items-center gap-1 text-[0.82rem] font-semibold text-teal transition-colors hover:text-ink sm:inline-flex"
+              className="hidden items-center gap-1 text-[0.82rem] font-semibold text-teal transition-colors hover:text-ink lg:inline-flex"
             >
               {pick(lang, "सबै तालिम", "All programs")}
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -91,7 +108,7 @@ export function Hero({onPickSector}: HeroProps) {
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pb-12 pt-9 sm:px-6 sm:pt-12 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-16 lg:pt-14">
         {/* Lead + Support */}
         <div className="lg:col-span-7">
-          <div className="hero-beat" style={{"--d": "0ms"} as React.CSSProperties}>
+          <div className="hero-beat" style={{ "--d": "0ms" } as React.CSSProperties}>
             <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[0.82rem] font-semibold text-teal">
               <span className="h-2 w-2 rounded-full bg-teal" aria-hidden="true" />
               {pick(lang, NE_UI.heroBadge, "Kathmandu · On-site & live online across Nepal")}
@@ -102,7 +119,7 @@ export function Hero({onPickSector}: HeroProps) {
             </h1>
           </div>
 
-          <div className="hero-beat" style={{"--d": "90ms"} as React.CSSProperties}>
+          <div className="hero-beat" style={{ "--d": "90ms" } as React.CSSProperties}>
             <p className="measure mt-6 text-[1.08rem] leading-[1.7] text-ink-2 sm:text-[1.16rem]">
               {pick(
                 lang,
@@ -156,7 +173,7 @@ export function Hero({onPickSector}: HeroProps) {
         {/* Interactive Sector Workflow Instrument + Documentary Room Frame */}
         <div
           className="hero-beat space-y-4 lg:col-span-5"
-          style={{"--d": "150ms"} as React.CSSProperties}
+          style={{ "--d": "150ms" } as React.CSSProperties}
         >
           <div className="rounded-[14px] border border-line bg-surface p-5 shadow-[0_24px_60px_-34px_rgba(10,25,30,0.18)] sm:p-6">
             <div className="flex items-center justify-between gap-3 border-b border-line pb-3.5">
@@ -179,11 +196,10 @@ export function Hero({onPickSector}: HeroProps) {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setPreviewId(s.id)}
-                    className={`min-h-[38px] rounded-[7px] px-3 py-1.5 text-[0.82rem] font-semibold transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96] ${
-                      active
-                        ? "bg-ink text-snow"
-                        : "bg-mist text-ink-2 hover:text-ink"
-                    }`}
+                    className={`min-h-[38px] rounded-[7px] px-3 py-1.5 text-[0.82rem] font-semibold transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96] ${active
+                      ? "bg-ink text-snow"
+                      : "bg-mist text-ink-2 hover:text-ink"
+                      }`}
                   >
                     {label}
                   </button>
@@ -194,10 +210,10 @@ export function Hero({onPickSector}: HeroProps) {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={`${activeSector.id}-${lang}`}
-                initial={reduceMotion ? false : {opacity: 0, y: 6}}
-                animate={{opacity: 1, y: 0}}
-                exit={reduceMotion ? undefined : {opacity: 0, y: -4}}
-                transition={{duration: reduceMotion ? 0 : 0.18, ease: [0.23, 1, 0.32, 1]}}
+                initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
+                transition={{ duration: reduceMotion ? 0 : 0.18, ease: [0.23, 1, 0.32, 1] }}
                 className="mt-4 space-y-3"
               >
                 <div className="grid grid-cols-1 gap-2 rounded-[10px] bg-snow p-3.5 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-3">

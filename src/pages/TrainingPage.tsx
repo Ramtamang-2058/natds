@@ -69,7 +69,10 @@ export function TrainingPage({page}: {page: TrainingPageData}) {
   const neProgram = program ? NE_PROGRAMS[program.id] : undefined;
   const clips = getPageClips(page.slug);
 
-  const waHref = waLink(`Hi NATDS! I'm interested in ${page.title}. Please share the details.`, program?.waNumber);
+  const waHref = waLink(
+    program?.waText ?? `Hi NATDS! I'm interested in ${page.title}. Please share the details.`,
+    program?.waNumber
+  );
 
   return (
     <div className="min-h-screen bg-snow text-ink">

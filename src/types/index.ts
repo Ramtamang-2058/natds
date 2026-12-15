@@ -52,6 +52,8 @@ export interface TrainingProgram {
     kind: "live" | "upcoming";
     ne: string;
     en: string;
+    joinNe: string;
+    joinEn: string;
   };
   syllabus: string[];
   waText: string;

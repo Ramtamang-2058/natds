@@ -324,7 +324,7 @@ export const NE_PROGRAMS: Record<
       "डेटा सुरक्षा, पक्षपात जाँच र एक-पाने AI नीति",
       "३०-दिने व्यावहारिक कार्यान्वयन रोडम्याप",
     ],
-    waText: "नमस्ते NATDS! म व्यवस्थापक र कार्यकारीहरूका लागि AI कार्यक्रम (८ सत्र) बारे विस्तृत जानकारी चाहन्छु।",
+    waText: "नमस्ते NATDS! म आगामी AI for Managers & Executives कार्यक्रममा जोडिन चाहन्छु। कृपया मिति र सहभागी हुने विवरण पठाउनुहोस्।",
   },
   "prog-researchers": {
     title: "अनुसन्धानकर्ता कार्यक्रम (Researcher Program)",
@@ -342,7 +342,7 @@ export const NE_PROGRAMS: Record<
       "गुणात्मक (qualitative) विश्लेषण र AI-सहयोगी thematic coding",
       "सन्दर्भ अनुशासनसहितको शैक्षिक लेखन",
     ],
-    waText: "नमस्ते NATDS! म Researcher Program बारे विस्तृत जानकारी चाहन्छु।",
+    waText: "नमस्ते NATDS! म हाल ७–९ मा सञ्चालन भइरहेको Researcher Program मा जोडिन चाहन्छु। कृपया लिङ्क र विवरण पठाउनुहोस्।",
   },
   "prog-professionals": {
     title: "पेसाकर्मीहरूका लागि AI (AI for Professionals)",

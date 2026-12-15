@@ -160,7 +160,9 @@ export function Programs() {
                     rel="noopener noreferrer"
                     className={`btn min-h-[46px] ${p.featured ? "btn-primary" : "btn-outline"}`}
                   >
-                    {pick(lang, NE_UI.programAsk, "Ask about the next intake")}
+                    {p.status
+                      ? pick(lang, `${p.status.joinNe} (WhatsApp)`, `${p.status.joinEn} on WhatsApp`)
+                      : pick(lang, NE_UI.programAsk, "Ask about the next intake")}
                   </a>
                   {p.detailSlug && (
                     <a
