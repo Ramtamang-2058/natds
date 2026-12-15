@@ -2,9 +2,9 @@ import {ArrowRight, ArrowUpRight, Play, ShieldCheck, X} from "lucide-react";
 import {AnimatePresence, motion, useReducedMotion} from "motion/react";
 import {useEffect, useRef, useState} from "react";
 import {MediaSlot} from "@/components/media/MediaSlot";
-import {CLIENTS, HERO_MEDIA, SECTORS, waLink} from "@/data";
+import {CLIENTS, HERO_MEDIA, SECTORS, TRAINING_PROGRAMS, waLink} from "@/data";
 import {pick, useLanguage} from "@/i18n";
-import {NE_SECTORS, NE_UI, SECTOR_DELTAS} from "@/locales/ne";
+import {NE_PROGRAMS, NE_SECTORS, NE_UI, SECTOR_DELTAS} from "@/locales/ne";
 
 interface HeroProps {
   onPickSector: (id: string) => void;
@@ -41,10 +41,54 @@ export function Hero({onPickSector}: HeroProps) {
   }, [videoOpen]);
 
   const clients = lang === "ne" ? NE_UI.clients : CLIENTS;
+  const activeNotices = TRAINING_PROGRAMS.filter((p) => p.status);
 
   return (
     <section id="top" className="hero-precision-grid relative overflow-hidden bg-snow pt-[4.5rem]">
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pb-12 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-16 lg:pt-16">
+      {activeNotices.length > 0 && (
+        <div className="border-b border-line bg-mist/80">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1.5 px-4 py-2 text-[0.84rem] sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+              {activeNotices.map((p) => {
+                const status = p.status!;
+                const title = pick(lang, NE_PROGRAMS[p.id]?.title ?? p.title, p.title);
+                const isLive = status.kind === "live";
+                return (
+                  <a
+                    key={p.id}
+                    href={`#${p.id}`}
+                    className="group inline-flex min-h-[36px] items-center gap-2 font-medium text-ink-2 transition-[color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-ink active:scale-[0.98]"
+                  >
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[0.76rem] font-semibold ${
+                        isLive ? "bg-[#FBEAEC] text-crimson-deep" : "bg-teal-soft text-teal"
+                      }`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${isLive ? "bg-crimson" : "bg-teal"}`}
+                        aria-hidden="true"
+                      />
+                      {pick(lang, status.ne, status.en)}
+                    </span>
+                    <span className="font-semibold text-ink underline-offset-4 group-hover:underline">
+                      {title}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+            <a
+              href="#programs"
+              className="hidden items-center gap-1 text-[0.82rem] font-semibold text-teal transition-colors hover:text-ink sm:inline-flex"
+            >
+              {pick(lang, "सबै तालिम", "All programs")}
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      )}
+
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pb-12 pt-9 sm:px-6 sm:pt-12 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-16 lg:pt-14">
         {/* Lead + Support */}
         <div className="lg:col-span-7">
           <div className="hero-beat" style={{"--d": "0ms"} as React.CSSProperties}>

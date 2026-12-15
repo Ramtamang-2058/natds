@@ -81,7 +81,7 @@ export function Programs() {
               <article
                 key={p.id}
                 id={p.id}
-                className="flex flex-col rounded-[14px] border border-line bg-surface p-7 sm:p-9"
+                className="flex scroll-mt-24 flex-col rounded-[14px] border border-line bg-surface p-7 sm:p-9"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
